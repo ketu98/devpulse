@@ -1,0 +1,24 @@
+{
+  "references": [
+    {
+      "type": "article",
+      "source": "Microsoft Learn",
+      "title": "Microsoft Foundry documentation",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/",
+      "description": "Microsoft Foundry documentation The AI app and agent factory - build, optimize, and govern AI apps and agents at scale. Overview What is Microsoft Foundry. Concept Choose how to build Quickstart Quickstart: Build with models and agents Quic"
+    },
+    {
+      "type": "article",
+      "source": "Microsoft Learn",
+      "title": "Official Microsoft Power Platform documentation - Power Platform",
+      "url": "https://learn.microsoft.com/en-us/power-platform/",
+      "description": "Microsoft Power Platform documentation Explore documentation, training, and videos for Microsoft Power Platform. Learn how to build and manage agents, apps, automations, analytics, and websites, and how to govern and extend your solutions. "
+    }
+  ],
+  "video": {
+    "type": "video-search",
+    "source": "YouTube",
+    "title": "YouTube results for Agent Memory Patterns",
+    "url": "https://www.youtube.com/results?search_query=Agent+Memory+Patterns+tutorial"
+  }
+}

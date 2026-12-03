@@ -1,7 +1,9 @@
 {
   "week": "2026-W49",
   "target_runs": 4,
-  "published_this_week": [],
+  "published_this_week": [
+    "Thursday:morning"
+  ],
   "used_topics": [
     "Transactions in EF Core",
     "Retry and Dead-letter Strategies",
@@ -36,7 +38,8 @@
     "Model Context Protocol for AI Applications",
     "Rate Limiting Design",
     "Building an AI Chat Backend",
-    "CancellationToken Best Practices"
+    "CancellationToken Best Practices",
+    "Agent Memory Patterns"
   ],
   "schedule": [
     {

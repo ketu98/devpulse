@@ -1,9 +1,7 @@
 {
-  "week": "2026-W49",
-  "target_runs": 4,
-  "published_this_week": [
-    "Thursday:morning"
-  ],
+  "week": "2026-W50",
+  "target_runs": 3,
+  "published_this_week": [],
   "used_topics": [
     "Transactions in EF Core",
     "Retry and Dead-letter Strategies",
@@ -43,16 +41,12 @@
   ],
   "schedule": [
     {
-      "day": "Wednesday",
+      "day": "Monday",
       "slot": "morning"
     },
     {
-      "day": "Thursday",
-      "slot": "morning"
-    },
-    {
-      "day": "Friday",
-      "slot": "afternoon"
+      "day": "Saturday",
+      "slot": "evening"
     },
     {
       "day": "Sunday",

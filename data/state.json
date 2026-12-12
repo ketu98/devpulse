@@ -1,7 +1,9 @@
 {
   "week": "2026-W50",
   "target_runs": 3,
-  "published_this_week": [],
+  "published_this_week": [
+    "Saturday:evening"
+  ],
   "used_topics": [
     "Transactions in EF Core",
     "Retry and Dead-letter Strategies",
@@ -37,7 +39,8 @@
     "Rate Limiting Design",
     "Building an AI Chat Backend",
     "CancellationToken Best Practices",
-    "Agent Memory Patterns"
+    "Agent Memory Patterns",
+    "LLM Evaluation Strategies"
   ],
   "schedule": [
     {

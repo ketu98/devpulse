@@ -1,0 +1,31 @@
+{
+  "references": [
+    {
+      "type": "article",
+      "source": "Microsoft Learn",
+      "title": "AI gateway capabilities in Azure API Management",
+      "url": "https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities",
+      "description": "AI gateway in Azure API Management Summarize this article for me In this article APPLIES TO: All API Management tiers The AI gateway in Azure API Management is a set of capabilities that help you manage your AI backends effectively. AI adop"
+    },
+    {
+      "type": "article",
+      "source": "Microsoft Learn",
+      "title": "Official Microsoft Power Platform documentation - Power Platform",
+      "url": "https://learn.microsoft.com/en-us/power-platform/",
+      "description": "Microsoft Power Platform documentation Explore documentation, training, and videos for Microsoft Power Platform. Learn how to build and manage agents, apps, automations, analytics, and websites, and how to govern and extend your solutions. "
+    },
+    {
+      "type": "paper",
+      "source": "arXiv",
+      "title": "Key Considerations for Domain Expert Involvement in LLM Design and Evaluation: An Ethnographic Study",
+      "url": "http://arxiv.org/abs/2602.14357v1",
+      "description": "Large Language Models (LLMs) are increasingly developed for use in complex professional domains, yet little is known about how teams design and evaluate these systems in practice. This paper examines the challenges and trade-offs in LLM dev"
+    }
+  ],
+  "video": {
+    "type": "video-search",
+    "source": "YouTube",
+    "title": "YouTube results for LLM Evaluation Strategies",
+    "url": "https://www.youtube.com/results?search_query=LLM+Evaluation+Strategies+tutorial"
+  }
+}

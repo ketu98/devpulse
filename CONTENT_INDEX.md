@@ -1,5 +1,6 @@
 # DevPulse Content Index
 
+- [Comprehensive Strategies for Evaluating Large Language Models](published/2026-12-12-llm-evaluation-strategies/ARTICLE.md)
 - [Agent Memory Patterns: Designing Persistent and Contextual Recall in AI Systems](published/2026-12-03-agent-memory-patterns/ARTICLE.md)
 - [CancellationToken Best Practices for .NET Applications](published/2026-11-27-cancellationtoken-best-practices/ARTICLE.md)
 - [Designing Efficient Rate Limiting Strategies for Scalable Systems](published/2026-11-26-rate-limiting-design/ARTICLE.md)

@@ -2,7 +2,8 @@
   "week": "2026-W50",
   "target_runs": 3,
   "published_this_week": [
-    "Saturday:evening"
+    "Saturday:evening",
+    "Sunday:morning"
   ],
   "used_topics": [
     "Transactions in EF Core",
@@ -40,7 +41,8 @@
     "Building an AI Chat Backend",
     "CancellationToken Best Practices",
     "Agent Memory Patterns",
-    "LLM Evaluation Strategies"
+    "LLM Evaluation Strategies",
+    "SQL Server Indexing Basics"
   ],
   "schedule": [
     {

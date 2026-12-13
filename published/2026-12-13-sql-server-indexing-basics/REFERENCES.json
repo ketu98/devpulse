@@ -1,0 +1,24 @@
+{
+  "references": [
+    {
+      "type": "article",
+      "source": "Microsoft Learn",
+      "title": "Entity Framework documentation hub",
+      "url": "https://learn.microsoft.com/en-us/ef/",
+      "description": "Entity Framework documentation hub Entity Framework is a modern object-relation mapper that lets you build a clean, portable, and high-level data access layer with .NET (C#) across a variety of databases, including SQL Database (on-premises"
+    },
+    {
+      "type": "article",
+      "source": "Microsoft Learn",
+      "title": "Microsoft SQL Documentation - SQL Server",
+      "url": "https://learn.microsoft.com/en-us/sql/",
+      "description": "Microsoft SQL documentation Links and more for Microsoft SQL, the SQL Database Engine, and all Microsoft SQL platforms. Deploy Try Azure SQL Database for free Deploy Try Azure SQL Managed Instance for free Overview Free SQL tools Download T"
+    }
+  ],
+  "video": {
+    "type": "video-search",
+    "source": "YouTube",
+    "title": "YouTube results for SQL Server Indexing Basics",
+    "url": "https://www.youtube.com/results?search_query=SQL+Server+Indexing+Basics+tutorial"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "references": [
+    {
+      "type": "article",
+      "source": "Microsoft Learn",
+      "title": "Azure DevOps documentation",
+      "url": "https://learn.microsoft.com/en-us/azure/devops/",
+      "description": "Azure DevOps documentation Plan, build, test, and deploy with integrated DevOps tools for teams of any size. Create a test plan Run automated tests Azure DevOps Server Setup and upgrade requirements Install Administrative tasks reference Ad"
+    },
+    {
+      "type": "article",
+      "source": "Microsoft Learn",
+      "title": "Microsoft Intune Licensing Plans and Options - Microsoft Intune",
+      "url": "https://learn.microsoft.com/en-us/intune/fundamentals/licensing",
+      "description": "Microsoft Intune licensing Summarize this article for me In this article Microsoft Intune is licensed through three plans and is included in several Microsoft 365 bundles. This article describes the plans, license requirements for users and"
+    }
+  ],
+  "video": {
+    "type": "video-search",
+    "source": "YouTube",
+    "title": "YouTube results for Execution Plans",
+    "url": "https://www.youtube.com/results?search_query=Execution+Plans+tutorial"
+  }
+}

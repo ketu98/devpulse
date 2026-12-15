@@ -1,7 +1,9 @@
 {
   "week": "2026-W51",
   "target_runs": 3,
-  "published_this_week": [],
+  "published_this_week": [
+    "Tuesday:afternoon"
+  ],
   "used_topics": [
     "Transactions in EF Core",
     "Retry and Dead-letter Strategies",
@@ -39,7 +41,8 @@
     "CancellationToken Best Practices",
     "Agent Memory Patterns",
     "LLM Evaluation Strategies",
-    "SQL Server Indexing Basics"
+    "SQL Server Indexing Basics",
+    "Execution Plans"
   ],
   "schedule": [
     {

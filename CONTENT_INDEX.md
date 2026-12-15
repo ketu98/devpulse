@@ -1,5 +1,6 @@
 # DevPulse Content Index
 
+- [Optimizing SQL Query Performance with Execution Plans](published/2026-12-15-execution-plans-best-practices/ARTICLE.md)
 - [SQL Server Indexing Basics: Optimize Query Performance with Essential Index Types](published/2026-12-13-sql-server-indexing-basics/ARTICLE.md)
 - [Comprehensive Strategies for Evaluating Large Language Models](published/2026-12-12-llm-evaluation-strategies/ARTICLE.md)
 - [Agent Memory Patterns: Designing Persistent and Contextual Recall in AI Systems](published/2026-12-03-agent-memory-patterns/ARTICLE.md)

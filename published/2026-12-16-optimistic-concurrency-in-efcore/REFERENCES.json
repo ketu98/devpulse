@@ -1,0 +1,24 @@
+{
+  "references": [
+    {
+      "type": "article",
+      "source": "Microsoft Learn",
+      "title": "Optimize flows with parallel execution and concurrency - Power Automate",
+      "url": "https://learn.microsoft.com/en-us/power-automate/guidance/coding-guidelines/implement-parallel-execution",
+      "description": "Optimize flows with parallel execution and concurrency Summarize this article for me In this article Optimizing the execution of your workflows is crucial for making them efficient. Parallel execution and concurrency allow you to run multip"
+    },
+    {
+      "type": "article",
+      "source": "Microsoft Learn",
+      "title": "Handling Concurrency Conflicts - EF Core",
+      "url": "https://learn.microsoft.com/en-us/ef/core/saving/concurrency",
+      "description": "Handling Concurrency Conflicts Summ... Optimistic concurrency EF Core implements optimistic concurrency, which assumes that concurrency conflicts are relatively rare. In contrast to pessimistic approaches - which lock data up-front and only"
+    }
+  ],
+  "video": {
+    "type": "video-search",
+    "source": "YouTube",
+    "title": "YouTube results for Optimistic Concurrency",
+    "url": "https://www.youtube.com/results?search_query=Optimistic+Concurrency+tutorial"
+  }
+}

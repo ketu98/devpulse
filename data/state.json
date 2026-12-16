@@ -2,7 +2,8 @@
   "week": "2026-W51",
   "target_runs": 3,
   "published_this_week": [
-    "Tuesday:afternoon"
+    "Tuesday:afternoon",
+    "Wednesday:morning"
   ],
   "used_topics": [
     "Transactions in EF Core",
@@ -42,7 +43,8 @@
     "Agent Memory Patterns",
     "LLM Evaluation Strategies",
     "SQL Server Indexing Basics",
-    "Execution Plans"
+    "Execution Plans",
+    "Optimistic Concurrency"
   ],
   "schedule": [
     {

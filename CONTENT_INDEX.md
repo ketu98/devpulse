@@ -1,5 +1,6 @@
 # DevPulse Content Index
 
+- [Optimistic Concurrency in Entity Framework Core: Preventing Race Conditions with EF Core's Built-in Support](published/2026-12-16-optimistic-concurrency-in-efcore/ARTICLE.md)
 - [Optimizing SQL Query Performance with Execution Plans](published/2026-12-15-execution-plans-best-practices/ARTICLE.md)
 - [SQL Server Indexing Basics: Optimize Query Performance with Essential Index Types](published/2026-12-13-sql-server-indexing-basics/ARTICLE.md)
 - [Comprehensive Strategies for Evaluating Large Language Models](published/2026-12-12-llm-evaluation-strategies/ARTICLE.md)

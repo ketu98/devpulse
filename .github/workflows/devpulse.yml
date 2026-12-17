@@ -12,10 +12,15 @@ on:
   workflow_dispatch:
     inputs:
       force_publish:
-        description: "Force a publication on this run"
+        description: "Force generation of a new draft"
         required: false
         default: false
         type: boolean
+      reviewed_draft:
+        description: "Exact dated draft slug; confirms code was run and content reviewed"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -50,6 +55,7 @@ jobs:
       # Setup .NET
       # ----------------------------------------
       - name: Setup .NET
+        if: inputs.reviewed_draft == ''
         uses: actions/setup-dotnet@v5
         with:
           dotnet-version: "8.0.x"
@@ -87,19 +93,21 @@ jobs:
       # Pull Qwen model
       # ----------------------------------------
       - name: Pull Qwen
+        if: inputs.reviewed_draft == ''
         run: ollama pull qwen3:4b-instruct
 
       # ----------------------------------------
       # Execute DevPulse
       # ----------------------------------------
       - name: Run DevPulse V3
+        if: inputs.reviewed_draft == ''
         id: devpulse
         env:
           OLLAMA_URL: http://127.0.0.1:11434/api/chat
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
           if [ "${{ inputs.force_publish }}" = "true" ]; then
-            echo "Force publication enabled."
+            echo "Forced draft generation enabled."
             python src/devpulse.py --force
           else
             echo "Running scheduled DevPulse execution."
@@ -109,6 +117,12 @@ jobs:
       # ----------------------------------------
       # Detect generated content
       # ----------------------------------------
+      - name: Prepare explicitly reviewed draft
+        if: inputs.reviewed_draft != ''
+        env:
+          REVIEWED_DRAFT: ${{ inputs.reviewed_draft }}
+        run: python src/prepare_reviewed_draft.py "$REVIEWED_DRAFT"
+
       - name: Detect generated package
         id: generated
         run: |
@@ -125,7 +139,7 @@ jobs:
       # ----------------------------------------
       - name: Publish to personal LinkedIn
         id: linkedin
-        if: steps.generated.outputs.value == 'true'
+        if: steps.generated.outputs.value == 'true' && inputs.reviewed_draft != ''
         env:
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
           LINKEDIN_PERSON_ID: ${{ secrets.LINKEDIN_PERSON_ID }}

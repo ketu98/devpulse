@@ -355,12 +355,12 @@ def validate_linkedin_text(
     required_sections = [
         "💻 Small POC",
         "✅ Key takeaway",
-        "🔗 Full runnable POC"
+        "🔗 Full POC"
     ]
 
     for section in required_sections:
 
-        if section not in text:
+        if section not in text and not (section == "🔗 Full POC" and "🔗 Full runnable POC" in text):
 
             raise ValueError(
                 f"Missing LinkedIn section: "
@@ -411,6 +411,10 @@ def main():
 
         return 0
 
+    if manifest.get("reviewed") is not True:
+        print("Draft has not been explicitly reviewed. LinkedIn publishing blocked.")
+        return 0
+
     linkedin_file = (
         ROOT
         / manifest[
@@ -430,6 +434,9 @@ def main():
         raise FileNotFoundError(
             linkedin_file
         )
+
+    if linkedin_file.with_suffix(".published.json").exists():
+        raise ValueError("This draft has already been published.")
 
     text = (
         linkedin_file

@@ -1,33 +1,22 @@
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Http;
+using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.RateLimiting;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
 
 var builder = WebApplication.CreateBuilder(args);
-
-// Add rate limiting with 10 requests per minute per client IP
-builder.Services.AddRateLimiting(options =>
+builder.Services.AddRateLimiter(options =>
 {
-    options.AddHeaderFilter("X-RateLimit-Limit", "10");
-    options.AddHeaderFilter("X-RateLimit-Remaining", "10");
-    options.AddHeaderFilter("X-RateLimit-Reset", "60");
-    options.DefaultPolicy = new RateLimitPolicyOptions
-    {
-        Limit = 10,
-        Period = TimeSpan.FromMinutes(1),
-        SkipIfHeaderPresent = "X-Client-Id"
-    };
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy("by-ip", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = 10,
+            Window = TimeSpan.FromMinutes(1),
+            QueueLimit = 0,
+            AutoReplenishment = true
+        }));
 });
-
 var app = builder.Build();
-
-app.UseRateLimiting();
-
-app.MapGet("/api/echo", (HttpContext context) =>
-{
-    return Results.Ok(new { Message = "Hello from rate-limited endpoint" });
-});
-
+app.UseRateLimiter();
+app.MapGet("/health", () => Results.Ok());
+app.MapGet("/api/echo", () => Results.Ok("Hello")).RequireRateLimiting("by-ip");
 app.Run();

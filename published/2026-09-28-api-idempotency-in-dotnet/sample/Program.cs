@@ -1,35 +1,47 @@
-using System;
 using System.Collections.Concurrent;
-using System.Threading.Tasks;
 
-public class IdempotencyService
+var service = new IdempotencyService();
+var calls = 0;
+var release = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+Task<bool> Work()
 {
-    private readonly ConcurrentDictionary<string, bool> _idempotencyMap = new();
+    Interlocked.Increment(ref calls);
+    return release.Task;
+}
+var first = service.ProcessAsync("order-1", Work);
+var second = service.ProcessAsync("order-1", Work);
+release.SetResult(true);
+if (!(await first && await second) || calls != 1)
+    throw new Exception("Duplicate operation executed");
+if (!await service.ProcessAsync("order-1", Work) || calls != 1)
+    throw new Exception("Completed result was not replayed");
+if (await service.ProcessAsync("retry", () => Task.FromResult(false)))
+    throw new Exception("Failed operation reported success");
+if (!await service.ProcessAsync("retry", () => Task.FromResult(true)))
+    throw new Exception("Failed key could not be retried");
+Console.WriteLine("PASS: duplicate coalesced, success replayed, failed key retried.");
 
-    public async Task<bool> ProcessRequestAsync(string idempotencyKey, Func<Task<bool>> operation)
+public sealed class IdempotencyService
+{
+    private readonly ConcurrentDictionary<string, Lazy<Task<bool>>> entries = new();
+
+    public async Task<bool> ProcessAsync(string key, Func<Task<bool>> operation)
     {
-        // If we've already processed this key, return success (idempotent)
-        if (_idempotencyMap.TryGetValue(idempotencyKey, out bool processed) && processed)
-        {
-            Console.WriteLine($"Idempotency key {idempotencyKey} already processed.");
-            return true;
-        }
-
-        // Mark as processed to avoid reprocessing
-        _idempotencyMap[idempotencyKey] = true;
-
+        var entry = entries.GetOrAdd(key, _ => new Lazy<Task<bool>>(operation,
+            LazyThreadSafetyMode.ExecutionAndPublication));
         try
         {
-            var result = await operation();
-            Console.WriteLine($"Request {idempotencyKey} processed successfully.");
+            var result = await entry.Value;
+            if (!result) RemoveFailed(key, entry);
             return result;
         }
-        catch (Exception ex)
+        catch
         {
-            Console.WriteLine($"Error processing request {idempotencyKey}: {ex.Message}");
-            // Optionally: remove from map on failure if needed
-            _idempotency或[idempotencyKey] = false;
+            RemoveFailed(key, entry);
             throw;
         }
     }
+
+    private void RemoveFailed(string key, Lazy<Task<bool>> entry) =>
+        entries.TryRemove(new KeyValuePair<string, Lazy<Task<bool>>>(key, entry));
 }

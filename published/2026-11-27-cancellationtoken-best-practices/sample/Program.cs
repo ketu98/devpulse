@@ -1,38 +1,21 @@
-using System;
-using System.Threading;
-using System.Threading.Tasks;
-
-class Program
+using var cts = new CancellationTokenSource();
+var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+var running = WorkAsync(cts.Token, started);
+await started.Task;
+cts.Cancel();
+try
 {
-    static async Task Main()
-    {
-        Console.WriteLine("Press Ctrl+C to cancel the operation.");
-        
-        var cts = new CancellationTokenSource();
-        
-        // Register a handler for cancellation
-        cts.Token.Register(() => Console.WriteLine("Operation was cancelled."));
+    await running;
+    throw new InvalidOperationException("Cancellation was not observed.");
+}
+catch (OperationCanceledException) when (cts.IsCancellationRequested)
+{
+    Console.WriteLine("PASS: operation observed cancellation.");
+}
 
-        // Simulate a long-running task
-        await PerformTaskWithCancellation(cts.Token);
-        
-        Console.WriteLine("Program completed.");
-    }
-
-    static async Task PerformTaskWithCancellation(CancellationToken token)
-    {
-        int count = 0;
-        while (!token.IsCancellationRequested)
-        {
-            Console.WriteLine($"Working... count: {count}");
-            count++;
-            
-            // Simulate work with a delay
-            await Task.Delay(1000, token);
-            
-            // Early exit if cancelled
-            if (count > 10)
-                break;
-        }
-    }
+static async Task WorkAsync(CancellationToken token, TaskCompletionSource started)
+{
+    token.ThrowIfCancellationRequested();
+    started.SetResult();
+    await Task.Delay(Timeout.InfiniteTimeSpan, token);
 }

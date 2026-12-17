@@ -1,33 +1,17 @@
--- Optimizing SQL Query Performance with Execution Plans
--- This POC demonstrates how to analyze a query's execution plan using a simple SQL query
--- and shows how adding an index can improve performance by reducing the number of rows scanned
-
--- Step 1: Create a sample table with a large dataset
-CREATE TABLE orders (
-    order_id INT PRIMARY KEY,
-    customer_id INT,
-    order_date DATE,
-    amount DECIMAL(10,2)
-);
-
--- Step 2: Insert sample data (10,000 rows)
-INSERT INTO orders (order_id, customer_id, order_date, amount)
-SELECT 
-    ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) AS order_id,
-    FLOOR(RAND() * 1000) AS customer_id,
-    DATEADD(DAY, RAND() % 365, '2020-01-01') AS order_date,
-    ROUND(RAND() * 1000, 2) AS amount
-FROM master..spt_values v1, master..spt_values v2;
-
--- Step 3: Create an index on customer_id to improve query performance
-CREATE INDEX idx_customer_id ON orders (customer_id);
-
--- Step 4: Show execution plan for a query with and without the index
--- Without index: full table scan (inefficient)
-SELECT * FROM orders WHERE customer_id = 500;
-
--- With index: index scan (efficient)
-SELECT * FROM orders WHERE customer_id = 500;
-
--- Note: In real databases, you'd use a tool like SQL Server Management Studio or EXPLAIN to view execution plans
--- This POC shows that indexing improves performance by reducing the number of rows scanned
+-- Run in SQL Server using a single session. Only session-local temporary data is created.
+CREATE TABLE #Orders (OrderId int PRIMARY KEY, CustomerId int NOT NULL, Amount decimal(10,2) NOT NULL);
+;WITH D AS (SELECT n FROM (VALUES (0),(1),(2),(3),(4),(5),(6),(7),(8),(9)) d(n)),
+N AS (SELECT ROW_NUMBER() OVER (ORDER BY a.n,b.n,c.n,d.n,e.n) AS n FROM D a CROSS JOIN D b CROSS JOIN D c CROSS JOIN D d CROSS JOIN D e)
+INSERT INTO #Orders SELECT n, n % 1000, CAST(n % 10000 AS decimal(10,2)) FROM N;
+SET STATISTICS IO ON;
+SET STATISTICS XML ON;
+-- Baseline: no secondary index.
+SELECT OrderId, Amount FROM #Orders WHERE CustomerId = 500;
+SET STATISTICS XML OFF;
+CREATE NONCLUSTERED INDEX IX_Customer ON #Orders(CustomerId) INCLUDE (Amount);
+SET STATISTICS XML ON;
+-- Same query and data after creating the covering index.
+SELECT OrderId, Amount FROM #Orders WHERE CustomerId = 500;
+SET STATISTICS XML OFF;
+SET STATISTICS IO OFF;
+DROP TABLE #Orders;

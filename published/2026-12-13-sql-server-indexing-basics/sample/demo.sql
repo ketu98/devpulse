@@ -1,36 +1,17 @@
--- SQL Server Indexing Basics: Optimize Query Performance with Essential Index Types
--- POC: Demonstrate the impact of a clustered index on query performance using a simple table
-
--- Create a sample table with a large dataset
-CREATE TABLE Employees (
-    EmployeeID INT IDENTITY(1,1) PRIMARY KEY,
-    FirstName NVARCHAR(50),
-    LastName NVARCHAR(50),
-    Department NVARCHAR(50),
-    Salary DECIMAL(10,2),
-    HireDate DATE
-);
-
--- Insert sample data
-INSERT INTO Employees (FirstName, LastName, Department, Salary, HireDate)
-SELECT 'John', 'Doe', 'Engineering', 75000.00, '2020-01-15'
-UNION ALL SELECT 'Jane', 'Smith', 'Marketing', 65000.00, '2019-03-20'
-UNION ALL SELECT 'Bob', 'Johnson', 'Sales', 60000.00, '2021-06-10'
-UNION ALL SELECT 'Alice', 'Brown', 'Engineering', 78000.00, '2018-11-05'
-UNION ALL SELECT 'Charlie', 'Davis', 'HR', 58000.00, '2022-02-28'
--- Add 1000 rows for realistic performance testing
--- (In real use, use a loop or script to generate more rows)
-
--- Query performance: Without index, scan entire table
-SELECT FirstName, LastName, Department, Salary
-FROM Employees
-WHERE Department = 'Engineering';
-
--- Add a non-clustered index on Department to improve query performance
-CREATE NONCLUSTERED INDEX IX_Employees_Department
-ON Employees (Department);
-
--- Re-run the query to show improved performance (in practice, this reduces I/O)
-SELECT FirstName, LastName, Department, Salary
-FROM Employees
-WHERE Department = 'Engineering';
+-- Run in SQL Server using a single session. Only session-local temporary data is created.
+CREATE TABLE #Employees (EmployeeId int PRIMARY KEY CLUSTERED, DepartmentId int NOT NULL, Salary decimal(10,2) NOT NULL);
+;WITH D AS (SELECT n FROM (VALUES (0),(1),(2),(3),(4),(5),(6),(7),(8),(9)) d(n)),
+N AS (SELECT ROW_NUMBER() OVER (ORDER BY a.n,b.n,c.n,d.n,e.n) AS n FROM D a CROSS JOIN D b CROSS JOIN D c CROSS JOIN D d CROSS JOIN D e)
+INSERT INTO #Employees SELECT n, n % 1000, CAST(n % 10000 AS decimal(10,2)) FROM N;
+SET STATISTICS IO ON;
+SET STATISTICS XML ON;
+-- Baseline: no secondary index.
+SELECT EmployeeId, Salary FROM #Employees WHERE DepartmentId = 500;
+SET STATISTICS XML OFF;
+CREATE NONCLUSTERED INDEX IX_Department ON #Employees(DepartmentId) INCLUDE (Salary);
+SET STATISTICS XML ON;
+-- Same query and data after creating the covering index.
+SELECT EmployeeId, Salary FROM #Employees WHERE DepartmentId = 500;
+SET STATISTICS XML OFF;
+SET STATISTICS IO OFF;
+DROP TABLE #Employees;

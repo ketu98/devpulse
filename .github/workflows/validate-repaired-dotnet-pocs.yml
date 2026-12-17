@@ -1,0 +1,57 @@
+name: Validate repaired .NET POCs
+on:
+  push:
+    paths:
+      - 'published/**/sample/Program.cs'
+      - 'published/**/sample/*.csproj'
+      - '.github/workflows/validate-repaired-dotnet-pocs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  console:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        sample:
+          - 2026-09-05-transactions-in-ef-core-practical-guide
+          - 2026-11-27-cancellationtoken-best-practices
+          - 2026-09-28-api-idempotency-in-dotnet
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet run --configuration Release --project "published/${{ matrix.sample }}/sample/Sample.csproj"
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Verify minimal and controller endpoints
+        run: |
+          project=published/2026-11-07-minimal-apis-vs-controllers/sample/Sample.csproj
+          dotnet build "$project" -c Release
+          dotnet run --no-build -c Release --project "$project" --urls http://127.0.0.1:5100 > /tmp/poc-web.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat /tmp/poc-web.log' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:5100/minimal/hello && break; sleep 1; done
+          test "$(curl -fsS http://127.0.0.1:5100/minimal/hello)" = "Hello from Minimal API"
+          test "$(curl -fsS http://127.0.0.1:5100/values/world)" = "Hello from Controller"
+      - name: Verify rate limiter returns 429
+        run: |
+          project=published/2026-11-06-asp-net-core-rate-limiting/sample/Sample.csproj
+          dotnet build "$project" -c Release
+          dotnet run --no-build -c Release --project "$project" --urls http://127.0.0.1:5101 > /tmp/poc-rate.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat /tmp/poc-rate.log' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:5101/health && break; sleep 1; done
+          for i in {1..10}; do test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:5101/api/echo)" = 200; done
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:5101/api/echo)" = 429

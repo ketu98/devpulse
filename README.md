@@ -63,6 +63,10 @@ Scheduled and forced generation now save drafts to GitHub instead of automatical
 
 To approve a committed draft, open Actions → DevPulse Autonomous Publisher → Run workflow, enter its exact dated folder name in `reviewed_draft`, and run. This is explicit confirmation that you performed those checks. The publisher refuses unreviewed manifests and already-published drafts. Existing LinkedIn posts are not changed by this gate.
 
+## Safe automated commits
+
+Only generated articles/samples, LinkedIn queue output, the content index and scheduling state are staged. Python bytecode and local build/credential files are ignored. The publisher fetches and rebases onto the latest branch before pushing, retries transient push races, and never force-pushes. If a conflict cannot be safely resolved, the run fails and keeps a generated-content recovery patch in the workflow artifacts. Inspect the patch before applying or republishing a reviewed draft.
+
 ## Important
 
 The LinkedIn access token is not committed to the repository. Keep it only in GitHub Actions Secrets.

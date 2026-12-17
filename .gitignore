@@ -1,0 +1,14 @@
+# Python build/cache artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+# .NET generated files
+bin/
+obj/
+# Local credentials and transient publisher state
+.env
+.env.*
+local.settings.json
+.devpulse_manifest.json
+.devpulse_commit_message

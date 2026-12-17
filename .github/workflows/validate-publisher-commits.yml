@@ -1,0 +1,21 @@
+name: Validate DevPulse publisher commits
+on:
+  push:
+    paths:
+      - 'scripts/commit_generated.sh'
+      - 'tests/test_commit_generated.py'
+      - '.github/workflows/validate-publisher-commits.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-git-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python tests/test_commit_generated.py

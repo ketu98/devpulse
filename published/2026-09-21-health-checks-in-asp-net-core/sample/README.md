@@ -1,26 +1,13 @@
-## What this demonstrates
+# Health Checks in ASP.NET Core: Monitor and Maintain Application Stability
 
-This POC demonstrates how to implement health checks in ASP.NET Core to monitor application stability. It shows real-time status of services, database connectivity, and external dependencies using built-in health check mechanisms.
+Liveness checks whether the process is alive; readiness checks whether it can accept traffic. This local ASP.NET Core sample simulates a dependency failure and verifies that readiness returns 503 while liveness remains 200. Real checks should use bounded timeouts, avoid exposing details publicly, and avoid excessive downstream load.
 
-## How it works
+## Run
 
-Health checks are configured via `IHealthCheckService` and `HealthCheckBuilder`. Custom checks (e.g., database, HTTP endpoints) are registered with specific intervals and conditions. The endpoint `/health` returns a JSON response with status (OK, Warning, Critical) and details.
+From this folder with the required SDK and dependencies:
 
-## How to run
+```bash
+dotnet run --project Sample.csproj
+```
 
-1. Create a new ASP.NET Core project using `dotnet new webapp`.
-2. Add `Microsoft.AspNetCore.HealthChecks` via `dotnet add package Microsoft.AspNetCore.HealthChecks`.
-3. Register health checks in `Program.cs`:
-   ```csharp
-   builder.Services.AddHealthChecks()
-       .AddCheck("self", () => HealthCheckResult.Success("Self check passed"));
-   ```
-4. Run the app with `dotnet run`.
-5. Access `/health` in browser or via curl.
-
-## Things to try
-
-- Add a database health check with connection string.
-- Implement a custom check for an external API.
-- Test with a timeout or failure condition.
-- Add health check middleware to log status to console.
+The program asserts the expected behavior and exits nonzero on failure.

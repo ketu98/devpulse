@@ -1,49 +1,17 @@
-⚙️ I spent some time experimenting with how .NET handles configuration — especially around the Options pattern.  
+The Options Pattern in .NET for Clean and Flexible Configuration
 
-I built a small POC to explore how it enables clean, type-safe configuration without bloating your startup logic.  
-
-• It lets you define configuration objects with clear structure and validation  
-• You can inject settings into services without boilerplate constructor args  
-• It separates configuration from service logic, making tests easier to write  
-
-One thing that stood out: when you pair it with validation attributes, the runtime catches errors early — even in edge cases.  
-
-This isn’t about production systems. It’s about how small patterns can make your code feel more intentional. 🚀 💡
+The options pattern binds configuration to typed objects exposed through IOptions<T>. Validate values rather than injecting unvalidated strings. This console POC checks valid binding and rejects an invalid port. IOptions is cached, IOptionsSnapshot is scoped, and IOptionsMonitor supports change notifications when the provider supplies them. For startup validation in a hosted application, use ValidateOnStart.
 
 💻 Small POC
 
-class Program
-{
-    static void Main()
-    {
-        var config = new ConfigurationBuilder()
-            .AddInMemoryCollection(new[]
-            {
-                new { Key = "Database:Connection", Value = "server=localhost;database=test" },
-                new { Key = "Logging:Level", Value = "Info" },
-                new { Key = "Api:Port", Value = "8080" }
-            })
-            .Build();
+See the complete implementation and run instructions below.
 
 ✅ Key takeaway
 
-For me, the useful part of a small POC is seeing where the concept actually holds up once it reaches code.
+Validate behavior using reproducible examples. Do not interpret illustrative output or mock results as production measurements.
 
-📚 References
-
-• .NET documentation - .NET
-  https://learn.microsoft.com/en-us/dotnet/
-
-• What's new in .NET 11
-  https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/overview
-
-🎥 Reference video
-
-YouTube results for Options Pattern in .NET
-https://www.youtube.com/results?search_query=Options+Pattern+in+.NET+tutorial
-
-🔗 Full runnable POC
+🔗 Full POC
 
 https://github.com/ketu98/devpulse/tree/main/published/2026-11-05-options-pattern-in-net/sample
 
-🏷️ #DotNet #CSharp #BackendEngineering #SoftwareEngineering
+🏷️ #SoftwareEngineering #BackendEngineering #DotNet

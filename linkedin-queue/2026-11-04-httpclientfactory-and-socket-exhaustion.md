@@ -1,49 +1,17 @@
-⚙️ I spent some time experimenting with HttpClientFactory in .NET and how it handles socket lifecycle — especially under load.  
+Understanding HttpClientFactory and Socket Exhaustion in .NET
 
-I built a small POC to simulate multiple concurrent requests and observed how default socket reuse behaves.  
-
-• HttpClientFactory pools connections by default, which helps avoid socket exhaustion.  
-• Without proper configuration, it can still leak sockets if not used with a timeout or cancellation strategy.  
-• Setting a reasonable socket timeout and enabling connection reuse prevents unnecessary resource drain.  
-
-One thing that stood out: even with factory-level abstractions, socket exhaustion isn’t just about configuration — it’s about understanding how each request interacts with the underlying OS.  
-
-Real insight: small changes in how you manage lifetimes can make a big difference in stability. 🚀
+Creating and disposing an HTTP client with a new connection pool for every request can waste sockets. IHttpClientFactory manages primary handler lifetimes while producing short-lived client wrappers. This offline POC proves two clients of the same name share a mock primary handler; it does not measure sockets, network performance or DNS refresh. Long-lived HttpClient with a suitably configured SocketsHttpHandler is another supported strategy.
 
 💻 Small POC
 
-class Program
-{
-    static async Task Main()
-    {
-        // Create HttpClientFactory instance with default settings
-        var httpClient = new HttpClient();
-
-        // Simulate multiple concurrent requests to a dummy endpoint
-        // This demonstrates how many sockets are opened and if they exhaust
-        var tasks = new List<Task>();
-
-        for (int i = 0; i < 100; i++)
+See the complete implementation and run instructions below.
 
 ✅ Key takeaway
 
-For me, the useful part of a small POC is seeing where the concept actually holds up once it reaches code.
+Validate behavior using reproducible examples. Do not interpret illustrative output or mock results as production measurements.
 
-📚 References
-
-• Use the IHttpClientFactory - .NET
-  https://learn.microsoft.com/en-us/dotnet/core/extensions/httpclient-factory
-
-• HttpClient guidelines for .NET - .NET
-  https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient-guidelines
-
-🎥 Reference video
-
-YouTube results for HttpClientFactory and Socket Exhaustion
-https://www.youtube.com/results?search_query=HttpClientFactory+and+Socket+Exhaustion+tutorial
-
-🔗 Full runnable POC
+🔗 Full POC
 
 https://github.com/ketu98/devpulse/tree/main/published/2026-11-04-httpclientfactory-and-socket-exhaustion/sample
 
-🏷️ #DotNet #CSharp #BackendEngineering #SoftwareEngineering
+🏷️ #SoftwareEngineering #BackendEngineering #DotNet

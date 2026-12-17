@@ -1,19 +1,13 @@
-## What this demonstrates
+# Implementing Polly Retry and Circuit Breaker Patterns in .NET
 
-This POC demonstrates implementing the Polly Retry and Circuit Breaker patterns in .NET to improve resilience in distributed systems. It shows how to handle transient failures and prevent cascading failures in API calls.
+Polly v8 resilience pipelines implement retry and sampling-based circuit breaking. The sample independently tests two retry attempts before success and verifies that an open circuit prevents the next call after a defined failure threshold. It uses deterministic local failures, not network requests. Real retries should be limited to transient failures and safe/idempotent actions, with appropriate delays, jitter and deadlines.
 
-## How it works
+## Run
 
-The code uses Polly to wrap a simulated HTTP call with retry logic (up to 3 attempts) and a circuit breaker (that opens after 3 failures). On failure, it retries with exponential backoff and stops if too many failures occur. The circuit breaker prevents further calls when the system is down.
+From this folder with the required SDK and dependencies:
 
-## How to run
+```bash
+dotnet run --project Sample.csproj
+```
 
-1. Open the project in Visual Studio or .NET CLI.
-2. Build and run the console app.
-3. Observe output: successful calls, retries, and circuit breaker opening after failures.
-
-## Things to try
-
-- Modify the retry count or delay to see impact on performance.
-- Change the failure threshold to test circuit breaker behavior.
-- Replace the mock service with a real API to observe real-world behavior.
+The program asserts the expected behavior and exits nonzero on failure.

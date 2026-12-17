@@ -1,50 +1,20 @@
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Hosting;
-
-public class Program
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+var trace = new List<string>();
+var complete = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+app.Use(async (ctx,next) => { trace.Add("outer in"); await next(); trace.Add("outer out"); complete.TrySetResult(); });
+app.Use(async (ctx,next) => { trace.Add("inner in"); await next(); trace.Add("inner out"); });
+app.MapGet("/", () => { trace.Add("endpoint"); return "ok"; });
+app.Urls.Add("http://127.0.0.1:0");
+await app.StartAsync();
+using var http = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+try
 {
-    public static void Main(string[] args)
-    {
-        var builder = WebApplication.CreateBuilder(args);
-        
-        // Add middleware in reverse order to show ordering impact
-        builder.Services.Configure<RequestLocalizationOptions>(options =>
-        {
-            options.DefaultRequestCulture = new RequestCulture("en");
-        });
-
-        var app = builder.Build();
-
-        // Middleware order: 1. Logging, 2. Localization, 3. Error handling
-        app.Use(async (context, next) =>
-        {
-            Console.WriteLine("Logging middleware: Request received");
-            await next();
-        });
-
-        app.Use(async (context, next) =>
-        {
-            Console.WriteLine("Localization middleware: Setting culture");
-            await next();
-        });
-
-        app.Use(async (context, next) =>
-        {
-            Console.WriteLine("Error handling middleware: Before error handling");
-            try
-            {
-                await next();
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error caught: {ex.Message}");
-            }
-        });
-
-        app.Run(async context =>
-        {
-            await context.Response.WriteAsync("Hello from endpoint");
-        });
-    }
+    var response = await http.GetStringAsync("/");
+    await complete.Task.WaitAsync(TimeSpan.FromSeconds(5));
+    if (response!="ok" ||
+        !trace.SequenceEqual(new[]{"outer in","inner in","endpoint","inner out","outer out"}))
+        throw new Exception("Order mismatch");
+    Console.WriteLine("PASS: middleware onion ordering");
 }
+finally { await app.StopAsync(); }

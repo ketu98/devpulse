@@ -1,0 +1,117 @@
+name: Validate DevPulse backlog
+on:
+  push:
+    paths:
+      - 'published/**/sample/**'
+      - '.github/workflows/validate-devpulse-backlog.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        sample:
+          - 2026-12-12-llm-evaluation-strategies
+          - 2026-12-03-agent-memory-patterns
+          - 2026-11-26-rate-limiting-design
+          - 2026-11-26-ai-chat-backend-architecture
+          - 2026-11-24-model-context-protocol-for-ai-applications
+          - 2026-11-18-caching-llm-responses
+          - 2026-11-05-context-window-management
+          - 2026-10-26-structured-llm-outputs
+          - 2026-10-13-prompt-injection-defenses
+          - 2026-10-02-multi-agent-workflows
+          - 2026-09-27-building-ai-agents-in-python
+          - 2026-09-20-embeddings-explained-for-backend-engineers
+          - 2026-09-18-model-routing-strategies
+          - 2026-09-14-document-ingestion-pipelines
+          - 2026-09-05-building-rag-with-fastapi
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install declared dependencies and run assertions
+        working-directory: published/${{ matrix.sample }}/sample
+        run: |
+          if test -f requirements.txt; then python -m pip install -r requirements.txt; fi
+          python main.py
+  dotnet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        sample:
+          - 2026-11-05-options-pattern-in-net
+          - 2026-11-04-httpclientfactory-and-socket-exhaustion
+          - 2026-10-31-application-insights
+          - 2026-10-30-azure-functions-timer-triggers
+          - 2026-10-22-background-service-in-asp-net-core
+          - 2026-10-15-polly-retry-and-circuit-breaker-patterns
+          - 2026-10-12-dependency-injection-lifetimes
+          - 2026-10-04-async-enum-in-c
+          - 2026-09-24-middleware-ordering-in-dotnet
+          - 2026-09-21-health-checks-in-asp-net-core
+          - 2026-09-16-output-caching-in-asp-net-core
+          - 2026-09-08-azure-service-bus-basics
+          - 2026-09-05-retry-and-dead-letter-strategies
+          - 2026-09-05-global-exception-handling-in-dotnet
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Build sample
+        run: dotnet build --configuration Release "published/${{ matrix.sample }}/sample/Sample.csproj"
+      - name: Run offline assertions
+        if: ${{ !contains(fromJSON('["2026-10-30-azure-functions-timer-triggers","2026-09-08-azure-service-bus-basics","2026-09-05-retry-and-dead-letter-strategies"]'), matrix.sample) }}
+        run: dotnet run --no-build --configuration Release --project "published/${{ matrix.sample }}/sample/Sample.csproj"
+  sql-server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: 'Y'
+          MSSQL_SA_PASSWORD: 'LocalTestOnly!48372'
+          MSSQL_PID: Developer
+        ports:
+          - 1433:1433
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Wait for SQL Server and run scripts
+        env:
+          SQL_CONTAINER: ${{ job.services.sqlserver.id }}
+          SQLCMDPASSWORD: 'LocalTestOnly!48372'
+        run: |
+          set -euo pipefail
+          ready=false
+          for i in {1..60}; do
+            if docker exec -e SQLCMDPASSWORD "$SQL_CONTAINER" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -Q 'SELECT 1' >/dev/null 2>&1; then ready=true; break; fi
+            sleep 2
+          done
+          if [ "$ready" != true ]; then docker logs "$SQL_CONTAINER"; exit 1; fi
+          for dir in \
+            2026-11-13-ctes-vs-temp-tables \
+            2026-09-23-offset-pagination-vs-keyset-pagination \
+            2026-12-15-execution-plans-best-practices \
+            2026-12-13-sql-server-indexing-basics
+          do
+            echo "Executing $dir"
+            docker exec -i -e SQLCMDPASSWORD "$SQL_CONTAINER" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b < "published/$dir/sample/demo.sql" > "/tmp/$dir.log" 2>&1 || { cat "/tmp/$dir.log"; exit 1; }
+            echo "PASS: $dir"
+          done

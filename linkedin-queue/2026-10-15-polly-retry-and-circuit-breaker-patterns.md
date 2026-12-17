@@ -1,47 +1,17 @@
-⚙️ I spent some time experimenting with Polly in a real-world scenario—building a small POC to handle transient failures and service degradation.  
+Implementing Polly Retry and Circuit Breaker Patterns in .NET
 
-I explored how retry policies could smooth out intermittent network hiccups, and how circuit breakers could prevent cascading failures when downstream services were down.  
-
-• Retry policies with exponential backoff help avoid overwhelming a service with repeated calls  
-• Circuit breakers let you detect unresponsive services and stop trying—without blocking the app  
-• Combining both patterns creates a more resilient flow, even for simple API calls  
-
-One thing that stood out: even small, well-placed policies can make a big difference in how gracefully a system handles failure. 🚀 💡
+Polly v8 resilience pipelines implement retry and sampling-based circuit breaking. The sample independently tests two retry attempts before success and verifies that an open circuit prevents the next call after a defined failure threshold. It uses deterministic local failures, not network requests. Real retries should be limited to transient failures and safe/idempotent actions, with appropriate delays, jitter and deadlines.
 
 💻 Small POC
 
-class Program
-{
-    static async Task Main()
-    {
-        // Create a policy that retries up to 3 times with 1 second delay
-        var retryPolicy = Policy
-            .Handle<HttpRequestException>()
-            .OrResult<HttpResponseMessage>(r => r.StatusCode == System.Net.HttpStatusCode.ServiceUnavailable)
-            .WaitAndRetryAsync(3, _ => TimeSpan.FromSeconds(1));
-
-        // Create a circuit breaker that opens after 2 failures
-        var circuitBreaker = Policy
+See the complete implementation and run instructions below.
 
 ✅ Key takeaway
 
-For me, the useful part of a small POC is seeing where the concept actually holds up once it reaches code.
+Validate behavior using reproducible examples. Do not interpret illustrative output or mock results as production measurements.
 
-📚 References
-
-• AI gateway capabilities in Azure API Management
-  https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities
-
-• Cloud Design Patterns - Azure Architecture Center
-  https://learn.microsoft.com/en-us/azure/architecture/patterns/
-
-🎥 Reference video
-
-YouTube results for Polly Retry and Circuit Breaker Patterns
-https://www.youtube.com/results?search_query=Polly+Retry+and+Circuit+Breaker+Patterns+tutorial
-
-🔗 Full runnable POC
+🔗 Full POC
 
 https://github.com/ketu98/devpulse/tree/main/published/2026-10-15-polly-retry-and-circuit-breaker-patterns/sample
 
-🏷️ #DotNet #CSharp #BackendEngineering #SoftwareEngineering
+🏷️ #SoftwareEngineering #BackendEngineering #DotNet

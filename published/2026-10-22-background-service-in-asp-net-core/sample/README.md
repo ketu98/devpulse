@@ -1,21 +1,13 @@
-## What this demonstrates
+# Implementing a Background Service in ASP.NET Core
 
-This POC shows how to implement a `BackgroundService` in ASP.NET Core to run long-running tasks independently of HTTP requests, such as monitoring, data processing, or periodic checks.
+BackgroundService integrates long-running work with the .NET generic host lifecycle, also used by ASP.NET Core. This test checks startup and cooperative cancellation at host shutdown. Background services are singleton registrations; create scopes when using scoped services. Add bounded work, error handling and durable job processing as the workload requires.
 
-## How it works
+## Run
 
-The `BackgroundService` inherits from `BackgroundService` and overrides `ExecuteAsync` to run a task (e.g., logging or polling) in the background. It uses `IHostedService` to register the service in the application lifecycle. The service runs continuously until the app shuts down.
+From this folder with the required SDK and dependencies:
 
-## How to run
+```bash
+dotnet run --project Sample.csproj
+```
 
-1. Create a new ASP.NET Core project using `dotnet new webapp`.
-2. Add a class `MyBackgroundService` that inherits from `BackgroundService`.
-3. Override `ExecuteAsync` to include a periodic task (e.g., logging every 5 seconds).
-4. Register the service in `Program.cs` using `builder.Host.ConfigureServices(...)` with `.AddHostedService<MyBackgroundService>()`.
-5. Run the app with `dotnet run`.
-
-## Things to try
-
-- Change the interval to 10 seconds.
-- Add a real-world task like fetching data from a service or writing to a database.
-- Use `IHostedService` with dependency injection to pass configuration or services.
+The program asserts the expected behavior and exits nonzero on failure.

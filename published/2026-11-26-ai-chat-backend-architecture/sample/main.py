@@ -1,61 +1,29 @@
 import asyncio
-import json
-from typing import List, Dict, Any
-from collections import deque
+from collections import defaultdict, deque
 
-class AIChatBackend:
-    def __init__(self, max_history: int = 10):
-        self.history: List[Dict[str, Any]] = []
-        self.max_history = max_history
-        self.buffer: deque = deque(maxlen=max_history)
-    
-    async def process_message(self, user_input: str) -> str:
-        # Simulate AI processing delay
-        await asyncio.sleep(0.1)
-        
-        # Simple response logic (real AI would be more complex)
-        response = self.generate_response(user_input)
-        
-        # Store in history with timestamp
-        entry = {
-            "user": user_input,
-            "ai": response,
-            "timestamp": asyncio.get_event_loop().time()
-        }
-        self.buffer.append(entry)
-        
-        return response
-    
-    def generate_response(self, user_input: str) -> str:
-        # Simple rule-based response
-        if "hello" in user_input.lower():
-            return "Hello! How can I help you today?"
-        elif "how are you" in user_input.lower():
-            return "I'm doing well, thanks for asking!"
-        else:
-            return "I'm an AI assistant. I can help with basic queries."
-    
-    def get_history(self) -> List[Dict[str, Any]]:
-        return list(self.buffer)
+class Chat:
+    def __init__(self):
+        self.history = defaultdict(lambda: deque(maxlen=2))
+        self.locks = defaultdict(asyncio.Lock)
+    async def stream(self, session, prompt):
+        async with self.locks[session]:
+            reply = []
+            for word in ("Mock answer to: " + prompt).split():
+                await asyncio.sleep(0)
+                reply.append(word)
+                yield word
+            self.history[session].append((prompt, " ".join(reply)))
 
-# Example usage
 async def main():
-    backend = AIChatBackend()
-    
-    messages = [
-        "Hello",
-        "How are you?",
-        "What time is it?",
-        "Goodbye"
-    ]
-    
-    for msg in messages:
-        response = await backend.process_message(msg)
-        print(f"User: {msg}")
-        print(f"AI: {response}\n")
-    
-    print("History:", backend.get_history())
+    chat = Chat()
+    async def collect(session, prompt):
+        return [part async for part in chat.stream(session, prompt)]
+    a,b = await asyncio.gather(collect("a","one"), collect("b","two"))
+    assert a[-1] == "one" and b[-1] == "two"
+    await collect("a","three")
+    await collect("a","four")
+    assert [p for p,_ in chat.history["a"]] == ["three","four"]
+    assert len(chat.history["b"]) == 1
+    print("PASS: async streaming, bounded history, isolated sessions")
 
-# Run the example
-if __name__ == "__main__":
-    asyncio.run(main())
+asyncio.run(main())

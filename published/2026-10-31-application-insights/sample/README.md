@@ -1,22 +1,13 @@
-## What this demonstrates
+# Monitor and Analyze Azure Application Performance with Application Insights
 
-This POC demonstrates how to monitor and analyze Azure Application Performance using Azure Application Insights with C#.
+Application Insights supports telemetry about requests, events, exceptions and dependencies. This SDK POC uses a local capture channel and a dummy identifier, so telemetry cannot leave the process. Assertions inspect recorded request and event data. It does not prove Azure ingestion or dashboards. For deployment use an approved connection string and assess sampling, personal data, retention and Azure Monitor OpenTelemetry options.
 
-## How it works
+## Run
 
-The C# application logs performance data (e.g., request duration, errors) using Application Insights SDK. It captures telemetry such as page views, dependencies, and exceptions, sending them to Azure Application Insights. The data is then visualized in real-time dashboards, enabling performance tracking and troubleshooting.
+From this folder with the required SDK and dependencies:
 
-## How to run
+```bash
+dotnet run --project Sample.csproj
+```
 
-1. Install the Azure Application Insights SDK via NuGet: `Install-Package Microsoft.ApplicationInsights`.
-2. Create a new console application in Visual Studio.
-3. Add your instrumentation key from the Azure portal.
-4. Replace the placeholder code with the sample telemetry logger.
-5. Build and run the app. It will start logging performance data automatically.
-6. Navigate to the Azure portal → Application Insights → Your app → Metrics to view real-time performance.
-
-## Things to try
-
-- Add custom events or exceptions.
-- Integrate with a web API to monitor endpoint performance.
-- Configure alerts for high error rates or slow response times.
+The program asserts the expected behavior and exits nonzero on failure.

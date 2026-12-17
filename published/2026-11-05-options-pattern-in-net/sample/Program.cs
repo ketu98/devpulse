@@ -1,48 +1,18 @@
-using System;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 
-class Program
-{
-    static void Main()
-    {
-        var config = new ConfigurationBuilder()
-            .AddInMemoryCollection(new[]
-            {
-                new { Key = "Database:Connection", Value = "server=localhost;database=test" },
-                new { Key = "Logging:Level", Value = "Info" },
-                new { Key = "Api:Port", Value = "8080" }
-            })
-            .Build();
+var config = new ConfigurationBuilder().AddInMemoryCollection(
+    new Dictionary<string,string?> { ["Api:Port"] = "8080" }).Build();
+var services = new ServiceCollection();
+services.AddOptions<ApiOptions>().Bind(config.GetSection("Api"))
+    .Validate(o => o.Port is > 0 and <= 65535, "Invalid port");
+using var provider = services.BuildServiceProvider();
+if (provider.GetRequiredService<IOptions<ApiOptions>>().Value.Port != 8080) throw new Exception("Binding failed");
+config["Api:Port"] = "0";
+using var invalid = services.BuildServiceProvider();
+try { _ = invalid.GetRequiredService<IOptions<ApiOptions>>().Value; }
+catch (OptionsValidationException) { Console.WriteLine("PASS: options binding and validation"); return; }
+throw new Exception("Invalid config accepted");
 
-        var services = new ServiceCollection();
-        services.Configure<DatabaseSettings>(config.GetSection("Database"));
-        services.Configure<LoggingSettings>(config.GetSection("Logging"));
-        services.Configure<ApiSettings>(config.GetSection("Api"));
-
-        var provider = services.BuildServiceProvider();
-
-        var db = provider.GetRequiredService<DatabaseSettings>();
-        var log = provider.GetRequiredService<LoggingSettings>();
-        var api = provider.GetRequiredService<ApiSettings>();
-
-        Console.WriteLine($"DB: {db.Connection}");
-        Console.WriteLine($"Log: {log.Level}");
-        Console.WriteLine($"API Port: {api.Port}");
-    }
-}
-
-public class DatabaseSettings
-{
-    public string Connection { get; set; } = string.Empty;
-}
-
-public class LoggingSettings
-{
-    public string Level { get; set; } = string.Empty;
-}
-
-public class ApiSettings
-{
-    public int Port { get; set; } = 0;
-}
+public class ApiOptions { public int Port { get; set; } }

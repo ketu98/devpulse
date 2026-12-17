@@ -1,32 +1,26 @@
-def manage_context_window(messages, max_tokens=2048):
-    """
-    Trims a list of messages to fit within a context window by removing the oldest entries.
-    Uses a simple FIFO approach to maintain coherence.
-    """
-    # Track total token count for messages (simplified: 10 tokens per message)
-    total_tokens = sum(len(msg.get("content", "")) + len(msg.get("role", "")) for msg in messages)
-    
-    # If we exceed max tokens, remove from the end (oldest messages)
-    while total_tokens > max_tokens:
-        messages.pop(0)  # Remove oldest message
-        total_tokens = sum(len(msg.get("content", "")) + len(msg.get("role", "")) for msg in messages)
-    
-    return messages
+def fit(system, turns, current, budget, count):
+    # count must implement the provider's full message accounting in production
+    chosen = [system, *[m for turn in turns for m in turn], current]
+    if count([system,current]) > budget:
+        raise ValueError("mandatory messages exceed budget")
+    remaining = list(turns)
+    while count(chosen) > budget:
+        remaining.pop(0)
+        chosen = [system, *[m for turn in remaining for m in turn], current]
+    return chosen
 
-# Example usage
-if __name__ == "__main__":
-    # Sample conversation history
-    conversation = [
-        {"role": "user", "content": "Hello, how are you?"},
-        {"role": "assistant", "content": "I'm fine, thanks! How can I help you today?"},
-        {"role": "user", "content": "Can you explain machine learning?"},
-        {"role": "assistant", "content": "Machine learning is a field of AI where systems learn from data."},
-        {"role": "user", "content": "What is the difference between supervised and unsupervised learning?"}
-    ]
-    
-    # Apply context window management
-    trimmed = manage_context_window(conversation, max_tokens=100)
-    
-    # Output the result
-    for msg in trimmed:
-        print(f"{msg['role']}: {msg['content']}")
+system=("system","policy")
+current=("user","new question")
+turns=[(("user","old question"),("assistant","old answer")), (("user","recent"),("assistant","reply"))]
+# Explicit word-count proxy for a deterministic demonstration, NOT tokenizer output.
+count=lambda messages: sum(len(text.split())+1 for _,text in messages)
+result=fit(system,turns,current,9,count)
+assert result == [system,*turns[1],current]
+assert len(turns)==2
+try:
+    fit(system,turns,current,1,count)
+except ValueError:
+    pass
+else:
+    raise AssertionError("mandatory content silently lost")
+print("PASS: preserve policy and current question; trim whole turns")

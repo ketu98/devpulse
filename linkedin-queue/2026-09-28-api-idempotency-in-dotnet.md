@@ -1,48 +1,18 @@
-⚙️ Idempotency isn’t just theory — I built a small POC to see how it plays out in real .NET service logic.  
+API idempotency in .NET
 
-I explored how to validate requests with unique IDs, track state, and avoid duplicate processing.  
-I tried different patterns — from headers to request bodies — and tested edge cases like retries and malformed inputs.  
+Idempotency keys help prevent repeated requests from executing duplicate side effects. A concurrent dictionary alone does not make a check-then-set sequence atomic. The [sample](sample/) uses ConcurrentDictionary with Lazy<Task<bool>> so overlapping callers share one operation and completed successes replay. It allows retry after explicit failure for the demonstration's side-effect-free operation. Production systems need durable state, principal/request binding, request fingerprint validation, expiry, and atomic coordination with side effects. An ambiguous exception or timeout is not proof that the side effect failed; do not blindly retry it.
 
-• Use a unique id per request to identify and skip duplicates  
-• Store state in memory or a simple cache to avoid reprocessing  
-• Validate idempotency at the endpoint level, not just in the payload  
-
-One thing that stood out: even small services can benefit from idempotency. It makes retries safer and reduces accidental side effects. 🚀 💡
 
 💻 Small POC
 
-public class IdempotencyService
-{
-    private readonly ConcurrentDictionary<string, bool> _idempotencyMap = new();
-
-    public async Task<bool> ProcessRequestAsync(string idempotencyKey, Func<Task<bool>> operation)
-    {
-        // If we've already processed this key, return success (idempotent)
-        if (_idempotencyMap.TryGetValue(idempotencyKey, out bool processed) && processed)
-        {
-            Console.WriteLine($"Idempotency key {idempotencyKey} already processed.");
-            return true;
-        }
+See the complete sample and executable checks in the repository.
 
 ✅ Key takeaway
 
-For me, the useful part of a small POC is seeing where the concept actually holds up once it reaches code.
+Validate the intended behavior and failure cases; don't extrapolate from a small example to production performance.
 
-📚 References
-
-• Web API Design Best Practices - Azure Architecture Center
-  https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design
-
-• .NET documentation - .NET
-  https://learn.microsoft.com/en-us/dotnet/
-
-🎥 Reference video
-
-YouTube results for API Idempotency
-https://www.youtube.com/results?search_query=API+Idempotency+tutorial
-
-🔗 Full runnable POC
+🔗 Full POC
 
 https://github.com/ketu98/devpulse/tree/main/published/2026-09-28-api-idempotency-in-dotnet/sample
 
-🏷️ #DotNet #APIDesign #CSharp #BackendEngineering #SoftwareEngineering
+🏷️ #SoftwareEngineering #BackendEngineering #DotNet

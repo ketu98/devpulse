@@ -1,41 +1,17 @@
-using Microsoft.Azure.ServiceBus;
+using Azure.Messaging.ServiceBus;
 
-class Program
+var connection = Environment.GetEnvironmentVariable("SERVICE_BUS_CONNECTION") ?? throw new InvalidOperationException("Set SERVICE_BUS_CONNECTION");
+var queue = Environment.GetEnvironmentVariable("SERVICE_BUS_TEST_QUEUE") ?? throw new InvalidOperationException("Set a dedicated empty SERVICE_BUS_TEST_QUEUE");
+await using var client = new ServiceBusClient(connection);
+await using var sender = client.CreateSender(queue);
+await using var receiver = client.CreateReceiver(queue);
+var id=Guid.NewGuid().ToString();
+await sender.SendMessageAsync(new ServiceBusMessage("demo") { MessageId=id });
+var message=await receiver.ReceiveMessageAsync(TimeSpan.FromSeconds(20)) ?? throw new Exception("No message received");
+if (message.MessageId!=id || message.Body.ToString()!="demo")
 {
-    static async Task Main(string[] args)
-    {
-        // Connection string for Service Bus (use a real one in production)
-        const string connectionString = "Endpoint=sb://your-servicebus.namespace.servicebus.windows.net/;SharedAccessKey=your-key;SharedAccessKeyName=RootManageSharedAccessKey";
-        
-        // Create a receiver for a queue named "myqueue"
-        var queueName = "myqueue";
-        var client = new QueueClient(connectionString, queueName);
-        
-        // Receive messages from the queue
-        Console.WriteLine($"Listening for messages in queue '{queueName}'...");
-        
-        var messageHandler = async (message, token) =>
-        {
-            Console.WriteLine($"Received message: {message.Body}");
-            await Task.Delay(1000); // Simulate processing
-        };
-        
-        // Register message handler with error handling
-        await client.RegisterMessageHandler(messageHandler, new MessageHandlerOptions()
-        {
-            MaxConcurrentCalls = 1,
-            DefaultLockDuration = TimeSpan.FromMinutes(1),
-            OnError = async (exception, token) =>
-            {
-                Console.WriteLine($"Error handling message: {exception.Message}");
-            }
-        });
-        
-        // Keep the app running to receive messages
-        Console.WriteLine("Press any key to exit...");
-        Console.ReadKey();
-        
-        // Close the client
-        await client.CloseAsync();
-    }
+    await receiver.AbandonMessageAsync(message);
+    throw new Exception("Unexpected message; use an isolated empty queue");
 }
+await receiver.CompleteMessageAsync(message);
+Console.WriteLine("PASS: sent, received and completed test message");

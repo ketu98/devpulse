@@ -1,35 +1,23 @@
-import os
 from pathlib import Path
-from typing import List
-from PyPDF2 import PdfReader
-from langchain.text_splitter import RecursiveTextSplitter
-from langchain.schema import Document
+from tempfile import TemporaryDirectory
 
-def extract_text_from_pdf(pdf_path: Path) -> str:
-    """Extract text from a PDF file."""
-    text = ""
-    with open(pdf_path, "rb") as file:
-        reader = PdfReader(file)
-        for page in reader.pages:
-            text += page.extract_text() or ""
-    return text
+def chunks(text,size=8,overlap=2):
+    if size<=0 or not 0<=overlap<size:
+        raise ValueError("invalid chunk settings")
+    words=text.split()
+    for start in range(0,len(words),size-overlap):
+        block=words[start:start+size]
+        yield start," ".join(block)
+        if start+size>=len(words): break
 
-def split_text_into_chunks(text: str, chunk_size: int = 512) -> List[Document]:
-    """Split text into manageable chunks for AI processing."""
-    splitter = RecursiveTextSplitter(chunk_size=chunk_size, chunk_overlap=64)
-    chunks = splitter.split_text(text)
-    return [Document(page_content=chunk) for chunk in chunks]
+def ingest(path):
+    return [{"source":path.name,"offset_words":i,"text":s} for i,s in chunks(path.read_text(encoding="utf-8"))]
 
-def ingest_document(pdf_path: Path) -> List[Document]:
-    """Main ingestion pipeline: extract and split document."""
-    text = extract_text_from_pdf(pdf_path)
-    return split_text_into_chunks(text)
-
-# Example usage
-if __name__ == "__main__":
-    pdf_path = Path("example.pdf")
-    if pdf_path.exists():
-        documents = ingest_document(pdf_path)
-        print(f"Processed {len(documents)} chunks from {pdf_path.name}")
-    else:
-        print("PDF file not found.")
+with TemporaryDirectory() as folder:
+    path=Path(folder)/"example.txt"
+    path.write_text("one two three four five six seven eight nine ten",encoding="utf-8")
+    result=ingest(path)
+    assert len(result)==2 and result[1]["offset_words"]==6
+    assert result[1]["text"].startswith("seven eight")
+    assert result[0]["source"]=="example.txt"
+    print("PASS: overlapping chunks with provenance")

@@ -1,20 +1,14 @@
-## What this demonstrates
+# Model Context Protocol for AI Applications
 
-This POC demonstrates a lightweight Model Context Protocol (MCP) in Python that allows AI models to receive and manage contextual data—such as user preferences, session history, or environment variables—during inference. The protocol ensures consistent, structured context delivery across model calls.
+Model Context Protocol (MCP) is a client-server protocol for exposing tools, resources and prompts. This sample uses the official Python SDK to start a local stdio MCP server, initialize a session, discover a typed tool and call it. The server only exposes addition and has no broad tool permissions. MCP is not an arbitrary JSON structure for passing user metadata.
 
-## How it works
+## Run
 
-The MCP defines a simple JSON schema for context data. A Python class validates and formats input, then passes structured context to a mock AI model function. The model returns a response incorporating the context, simulating real-world AI behavior with contextual awareness.
+From this directory, with Python 3.12:
 
-## How to run
+```bash
+python -m pip install -r requirements.txt
+python main.py
+```
 
-1. Save the script as `mcp_poc.py`.
-2. Run with: `python mcp_poc.py`
-3. The script will prompt for context input and display a model response.
-
-## Things to try
-
-- Add new context fields (e.g., "user_id", "location").
-- Modify the model response to include dynamic logic based on context.
-- Test edge cases like invalid or missing context fields.
-- Extend to support multiple contexts or session persistence.
+The assertions are executable checks, not performance benchmarks. The sample raises an error if an expected result is not met.

@@ -1,41 +1,27 @@
-class AgentMemory:
-    def __init__(self):
-        self._memory = {}  # Stores key-value pairs of context data
-        self._history = []  # Tracks sequence of memory updates
+import sqlite3
+from tempfile import TemporaryDirectory
+from pathlib import Path
 
-    def store(self, key, value, context=None):
-        """Store a value with optional context."""
-        self._memory[key] = value
-        self._history.append({
-            'key': key,
-            'value': value,
-            'context': context or {},
-            'timestamp': self._now()
-        })
+class Memory:
+    def __init__(self, path):
+        self.db = sqlite3.connect(path)
+        self.db.execute("CREATE TABLE IF NOT EXISTS memory(session TEXT, key TEXT, value TEXT, PRIMARY KEY(session,key))")
+    def store(self, session, key, value):
+        with self.db:
+            self.db.execute("INSERT INTO memory VALUES (?,?,?) ON CONFLICT(session,key) DO UPDATE SET value=excluded.value", (session,key,value))
+    def recall(self, session,key):
+        row = self.db.execute("SELECT value FROM memory WHERE session=? AND key=?", (session,key)).fetchone()
+        return row[0] if row else None
 
-    def recall(self, key, context=None):
-        """Retrieve value with context matching."""
-        if key in self._memory:
-            return self._memory[key]
-        return None
-
-    def recall_with_context(self, context):
-        """Find stored values matching provided context."""
-        matches = []
-        for entry in self._history:
-            if entry['context'] == context:
-                matches.append(entry)
-        return matches
-
-    def _now(self):
-        """Simple timestamp for demonstration."""
-        from datetime import datetime
-        return datetime.now().isoformat()
-
-# Example usage
-if __name__ == "__main__":
-    mem = AgentMemory()
-    mem.store("user_name", "Alice", {"role": "agent", "session": "1"})
-    mem.store("task", "research", {"priority": "high"})
-    print("Recall user:", mem.recall("user_name"))
-    print("Context matches:", mem.recall_with_context({"role": "agent"}))
+with TemporaryDirectory() as folder:
+    path = Path(folder) / "memory.db"
+    m = Memory(path)
+    m.store("alice","task","research")
+    m.store("bob","task","review")
+    m.db.close()
+    m = Memory(path)
+    assert m.recall("alice","task") == "research"
+    assert m.recall("bob","task") == "review"
+    assert m.recall("unknown","task") is None
+    m.db.close()
+print("PASS: persistence and session isolation")

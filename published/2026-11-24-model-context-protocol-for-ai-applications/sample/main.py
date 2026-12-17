@@ -1,38 +1,19 @@
-import json
-from typing import Dict, Any
+import asyncio
+import sys
+from pathlib import Path
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
 
-class ModelContextProtocol:
-    def __init__(self, context: Dict[str, Any]):
-        self.context = context
-        self._validate()
+async def main():
+    server = StdioServerParameters(command=sys.executable, args=[str(Path(__file__).with_name("server.py"))])
+    async with stdio_client(server) as (read, write):
+        async with ClientSession(read, write) as session:
+            await session.initialize()
+            tools = await session.list_tools()
+            assert "add" in [tool.name for tool in tools.tools]
+            result = await session.call_tool("add", {"a": 2, "b": 3})
+            assert not result.isError
+            assert (result.structuredContent or {}).get("result") == 5 or result.content[0].text == "5"
+    print("PASS: initialized MCP session, discovered and called tool")
 
-    def _validate(self):
-        """Ensure required fields are present"""
-        required = ['user_id', 'session_id', 'timestamp']
-        for field in required:
-            if field not in self.context:
-                raise ValueError(f"Missing required field: {field}")
-
-    def to_dict(self) -> Dict[str, Any]:
-        """Serialize context to a dictionary"""
-        return self.context.copy()
-
-    def to_json(self) -> str:
-        """Serialize context to JSON string"""
-        return json.dumps(self.context, indent=2)
-
-# Example usage
-if __name__ == "__main__":
-    sample_context = {
-        "user_id": "u12345",
-        "session_id": "s67890",
-        "timestamp": "2023-10-05T12:00:00Z",
-        "ip_address": "192.168.1.1",
-        "device": "mobile"
-    }
-    
-    ctx = ModelContextProtocol(sample_context)
-    print("Context as dict:")
-    print(ctx.to_dict())
-    print("\nContext as JSON:")
-    print(ctx.to_json())
+asyncio.run(main())

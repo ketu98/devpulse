@@ -1,47 +1,17 @@
-⚙️ Output caching in ASP.NET Core isn’t just a feature — it’s a subtle power move for performance. I spent some time experimenting with how it behaves under different scenarios.  
+Mastering Output Caching in ASP.NET Core Applications
 
-I built a small POC to test caching durations, dependencies, and how responses change when content is dynamic.  
-
-• Caching works best when the output is stable — small changes in input can invalidate the cache unexpectedly.  
-• Cache keys matter: even minor differences in query strings or headers can cause misses.  
-• Use cache dependencies wisely — they prevent stale data from lingering.  
-
-One thing that stood out: a well-designed cache can reduce response times by 60% in predictable use cases — but only if you understand what’s being cached. 🚀
+Server-side ASP.NET Core output caching uses AddOutputCache, UseOutputCache and endpoint policies such as CacheOutput. It differs from ResponseCache, which controls HTTP caching headers. This app verifies that a cached endpoint executes once while an uncached endpoint executes twice. Personalized/authenticated responses need careful cache policies and keys; don't cache them indiscriminately.
 
 💻 Small POC
 
-[ApiController]
-[Route("[controller]")]
-public class OutputCacheController : ControllerBase
-{
-    [HttpGet("example")]
-    [ResponseCache(Duration = 60, Location = ResponseCacheLocation.Any)]
-    public IActionResult GetExample()
-    {
-        // Simulate a slow operation
-        System.Threading.Thread.Sleep(100);
-
-        return Ok(new { Message = "This response is cached for 60 seconds.", Timestamp = DateTime.UtcNow });
+See the complete implementation and run instructions below.
 
 ✅ Key takeaway
 
-For me, the useful part of a small POC is seeing where the concept actually holds up once it reaches code.
+Validate behavior using reproducible examples. Do not interpret illustrative output or mock results as production measurements.
 
-📚 References
-
-• C# Guide - .NET managed language - C#
-  https://learn.microsoft.com/en-us/dotnet/csharp/
-
-• .NET documentation - .NET
-  https://learn.microsoft.com/en-us/dotnet/
-
-🎥 Reference video
-
-YouTube results for Output Caching in ASP.NET Core
-https://www.youtube.com/results?search_query=Output+Caching+in+ASP.NET+Core+tutorial
-
-🔗 Full runnable POC
+🔗 Full POC
 
 https://github.com/ketu98/devpulse/tree/main/published/2026-09-16-output-caching-in-asp-net-core/sample
 
-🏷️ #DotNet #CSharp #BackendEngineering #SoftwareEngineering
+🏷️ #SoftwareEngineering #BackendEngineering #DotNet

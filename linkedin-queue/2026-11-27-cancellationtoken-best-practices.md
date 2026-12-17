@@ -1,47 +1,18 @@
-⚙️ I spent some time experimenting with how CancellationToken behaves in real-world scenarios — not just in theory, but in actual flow control.  
+CancellationToken best practices
 
-I built a small POC to simulate background tasks, long-running loops, and external API calls, all with cancellation signals.  
+Cancellation is cooperative: pass the caller's token into cancellable asynchronous operations, check it in CPU-bound loops, and let cancellation propagate instead of treating it as success or an ordinary failure. Dispose the CancellationTokenSource when finished. The [sample](sample/) starts an asynchronous operation, cancels after it signals readiness, and verifies that cancellation is observed. An ASP.NET Core handler can receive the request-abort token through its CancellationToken parameter. Cancellation by itself does not roll back changes already committed.
 
-• Always propagate the token through async chains — don’t let it die in the middle.  
-• Use it for timeouts, not just graceful shutdowns — it’s a signal, not a flag.  
-• Avoid holding onto tokens in loops or callbacks where they can’t be properly released.  
-
-One thing that stood out: the difference between "canceling" and "being canceled" is subtle, but critical. A well-designed system respects the token’s lifecycle — not just the moment it’s passed. 🚀 💡
 
 💻 Small POC
 
-class Program
-{
-    static async Task Main()
-    {
-        Console.WriteLine("Press Ctrl+C to cancel the operation.");
-
-        var cts = new CancellationTokenSource();
-
-        // Register a handler for cancellation
-        cts.Token.Register(() => Console.WriteLine("Operation was cancelled."));
-
-        // Simulate a long-running task
+See the complete sample and executable checks in the repository.
 
 ✅ Key takeaway
 
-For me, the useful part of a small POC is seeing where the concept actually holds up once it reaches code.
+Validate the intended behavior and failure cases; don't extrapolate from a small example to production performance.
 
-📚 References
-
-• Official Microsoft Power Platform documentation - Power Platform
-  https://learn.microsoft.com/en-us/power-platform/
-
-• Microsoft Learn resources
-  https://learn.microsoft.com/en-us/training/support/
-
-🎥 Reference video
-
-YouTube results for CancellationToken Best Practices
-https://www.youtube.com/results?search_query=CancellationToken+Best+Practices+tutorial
-
-🔗 Full runnable POC
+🔗 Full POC
 
 https://github.com/ketu98/devpulse/tree/main/published/2026-11-27-cancellationtoken-best-practices/sample
 
-🏷️ #DotNet #CSharp #BackendEngineering #SoftwareEngineering
+🏷️ #SoftwareEngineering #BackendEngineering #DotNet

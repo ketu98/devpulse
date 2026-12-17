@@ -1,49 +1,31 @@
 import json
 import hashlib
-import time
-from typing import Dict, Any, Optional
+from time import monotonic
 
-# Simple in-memory cache for LLM responses
-class LLMResponseCache:
-    def __init__(self):
-        self.cache: Dict[str, Any] = {}
-    
-    def get_key(self, prompt: str) -> str:
-        """Generate a unique key from prompt using hash"""
-        return hashlib.md5(prompt.encode()).hexdigest()
-    
-    def get(self, prompt: str) -> Optional[str]:
-        """Retrieve cached response if exists"""
-        key = self.get_key(prompt)
-        if key in self.cache:
-            return self.cache[key]
-        return None
-    
-    def set(self, prompt: str, response: str) -> None:
-        """Store response in cache"""
-        key = self.get_key(prompt)
-        self.cache[key] = response
-    
-    def is_cached(self, prompt: str) -> bool:
-        """Check if prompt has been cached"""
-        return self.get_key(prompt) in self.cache
+class Cache:
+    def __init__(self, ttl, clock=monotonic):
+        self.ttl,self.clock,self.values = ttl,clock,{}
+    def ask(self, tenant, model, prompt, parameters, generate):
+        key = hashlib.sha256(json.dumps([tenant,model,prompt,parameters], sort_keys=True).encode()).hexdigest()
+        now = self.clock()
+        if key in self.values and self.values[key][0] > now:
+            return self.values[key][1]
+        response = generate(prompt)
+        self.values[key] = (self.clock()+self.ttl,response)
+        return response
 
-# Example usage
-cache = LLMResponseCache()
+now = [0]
+calls = []
+def mock(prompt):
+    calls.append(prompt)
+    return "mock:" + prompt
 
-# Simulate LLM response generation
-def generate_response(prompt: str) -> str:
-    # Simulate slow LLM processing
-    time.sleep(0.5)
-    return f"Response to: {prompt}"
-
-# Demonstrate caching
-prompt = "Explain machine learning in simple terms"
-cached = cache.get(prompt)
-if cached:
-    print("✅ Response retrieved from cache")
-else:
-    response = generate_response(prompt)
-    cache.set(prompt, response)
-    print("❌ No cache hit, generated new response")
-    print(f"Response: {response}")
+cache = Cache(5,lambda: now[0])
+assert cache.ask("a","v1","hello",{},mock) == cache.ask("a","v1","hello",{},mock)
+assert len(calls) == 1
+cache.ask("b","v1","hello",{},mock)
+cache.ask("a","v2","hello",{},mock)
+now[0] = 5
+cache.ask("a","v1","hello",{},mock)
+assert len(calls) == 4
+print("PASS: cache hit, tenant/model separation, expiration")

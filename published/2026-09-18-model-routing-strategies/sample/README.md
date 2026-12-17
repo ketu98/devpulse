@@ -1,20 +1,13 @@
-## What this demonstrates
+# Model Routing Strategies for Scalable AI Systems
 
-This Python script demonstrates model routing strategies for scalable AI systems, where incoming requests are dynamically routed to the most appropriate model based on task type, input complexity, or performance metrics.
+Model routing selects an eligible model based on task requirements, quality expectations, cost and availability. The deterministic mock uses task type and length as illustrative heuristics, not measured quality predictors. A real fallback must still meet security and quality constraints, and should be calibrated using representative evaluations.
 
-## How it works
+## Run
 
-The script uses a routing function that evaluates input content and selects a model (e.g., small for simple queries, large for complex tasks). It simulates real-time decision logic with configurable thresholds and fallbacks, enabling efficient resource utilization.
+From this directory, with Python 3.12:
 
-## How to run
+```bash
+python main.py
+```
 
-1. Save the script as `model_routing.py`.
-2. Run with: `python model_routing.py`
-3. Input sample prompts to see routing decisions in action.
-
-## Things to try
-
-- Modify thresholds to test sensitivity of routing decisions.
-- Add new models or task categories to expand routing logic.
-- Introduce latency or cost metrics to simulate real-world constraints.
-- Test edge cases like ambiguous inputs or malformed requests.
+The assertions are executable checks, not performance benchmarks. The sample raises an error if an expected result is not met.

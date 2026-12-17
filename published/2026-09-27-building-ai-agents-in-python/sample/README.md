@@ -1,20 +1,13 @@
-## What this demonstrates
+# Building AI Agents in Python: A Practical Guide
 
-This POC shows how to build a simple AI agent in Python using reinforcement learning. The agent learns to navigate a grid world by maximizing rewards through trial and error.
+A minimal deterministic agent illustrates selecting a read-only tool, consuming its observation, returning a result and enforcing a step budget and supported goals. It is a rule-based workflow, not a trained or LLM-powered agent; a real agent may choose among tools dynamically but still needs independent authorization and explicit limits.
 
-## How it works
+## Run
 
-The agent uses a Q-learning algorithm to update a Q-table based on state-action pairs. It explores the environment, receives feedback (rewards), and adjusts its policy over time. The environment is a 5x5 grid where the agent moves up, down, left, or right to reach a goal.
+From this directory, with Python 3.12:
 
-## How to run
+```bash
+python main.py
+```
 
-1. Save the code to `agent.py`.
-2. Run with: `python agent.py`
-3. The agent will learn and display its path after 1000 episodes.
-
-## Things to try
-
-- Change the grid size or reward structure.
-- Test with different learning rates or exploration strategies.
-- Add a visual display to see the agent’s path in real time.
-- Implement a neural network instead of a Q-table for more complex environments.
+The assertions are executable checks, not performance benchmarks. The sample raises an error if an expected result is not met.

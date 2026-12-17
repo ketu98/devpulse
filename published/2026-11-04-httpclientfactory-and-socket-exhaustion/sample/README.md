@@ -1,19 +1,13 @@
-## What this demonstrates
+# Understanding HttpClientFactory and Socket Exhaustion in .NET
 
-This POC demonstrates how `HttpClientFactory` in .NET can lead to socket exhaustion when improperly configured, especially with a large number of concurrent requests. It shows how default settings may not handle high concurrency, resulting in connection leaks and system instability.
+Creating and disposing an HTTP client with a new connection pool for every request can waste sockets. IHttpClientFactory manages primary handler lifetimes while producing short-lived client wrappers. This offline POC proves two clients of the same name share a mock primary handler; it does not measure sockets, network performance or DNS refresh. Long-lived HttpClient with a suitably configured SocketsHttpHandler is another supported strategy.
 
-## How it works
+## Run
 
-The POC creates a test client using `HttpClientFactory` to make thousands of concurrent HTTP requests to a dummy endpoint. Each request uses a new `HttpClient` instance, but without proper lifetime management or connection reuse, sockets are not released. Over time, the number of open sockets grows, exhausting available system resources.
+From this folder with the required SDK and dependencies:
 
-## How to run
+```bash
+dotnet run --project Sample.csproj
+```
 
-1. Copy the code into a .NET 6+ console app.
-2. Build and run with `dotnet run`.
-3. Observe console output and monitor system socket usage (e.g., via `netstat` or Task Manager).
-
-## Things to try
-
-- Reduce the number of concurrent requests to see less socket growth.
-- Modify the timeout or max concurrent connections in `HttpClientFactory`.
-- Add a `Dispose` call or use `using` statements to ensure proper cleanup.
+The program asserts the expected behavior and exits nonzero on failure.

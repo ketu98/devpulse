@@ -1,38 +1,23 @@
-def evaluate_model_on_simple_task(model, test_data):
-    """
-    Evaluate a model on a simple task: classification of text as positive or negative.
-    Uses a small dataset of labeled examples to compute accuracy.
-    """
-    correct = 0
-    total = len(test_data)
-    
-    for text, label in test_data:
-        # Model prediction (mocked for demo)
-        prediction = model.predict(text)  # Assume model has .predict()
-        if prediction == label:
-            correct += 1
-    
-    accuracy = correct / total
-    return accuracy
+from collections import Counter
 
-# Sample test data: (text, expected_label)
-test_data = [
-    ("I love this product", "positive"),
-    ("This is terrible", "negative"),
-    ("It's okay", "neutral"),
-    ("Great experience!", "positive"),
-    ("Worst purchase ever", "negative")
-]
+def evaluate(predict, examples):
+    if not examples:
+        raise ValueError("empty evaluation set")
+    confusion = Counter((label, predict(text)) for text, label in examples)
+    labels = sorted({label for label, _ in confusion} | {guess for _, guess in confusion})
+    accuracy = sum(confusion[label, label] for label in labels) / len(examples)
+    f1s = []
+    for label in labels:
+        tp = confusion[label, label]
+        fp = sum(confusion[other, label] for other in labels if other != label)
+        fn = sum(confusion[label, other] for other in labels if other != label)
+        f1s.append(2 * tp / (2 * tp + fp + fn) if tp + fp + fn else 0)
+    return accuracy, sum(f1s) / len(f1s)
 
-# Mock model with simple logic (for demonstration only)
-def mock_model(text):
-    if "love" in text.lower() or "great" in text.lower():
-        return "positive"
-    elif "terrible" in text.lower() or "worst" in text.lower():
-        return "negative"
-    else:
-        return "neutral"
+examples = [("great", "positive"), ("awful", "negative"), ("okay", "neutral"), ("not great", "negative")]
+def mock_predict(text):
+    return "positive" if "great" in text else "negative" if "awful" in text else "neutral"
 
-# Run evaluation
-result = evaluate_model_on_simple_task(mock_model, test_data)
-print(f"Model accuracy: {result:.2f}")
+accuracy, macro_f1 = evaluate(mock_predict, examples)
+assert accuracy == .75 and abs(macro_f1 - 7/9) < 1e-9
+print(f"accuracy={accuracy:.2f}, macro-F1={macro_f1:.2f}")

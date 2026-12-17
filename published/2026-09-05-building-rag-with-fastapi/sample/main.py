@@ -1,27 +1,23 @@
-from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
-from typing import List
-import os
-import json
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
 
-app = FastAPI()
+app=FastAPI()
+DOCS={"d1":"Python supports FastAPI web services","d2":"RAG retrieves relevant documents","d3":"Bananas are fruit"}
 
-# Mock vector store - in real case, this would be a DB or embedding store
-mock_store = [
-    {"id": 1, "text": "Python is a high-level programming language."},
-    {"id": 2, "text": "FastAPI is a modern Python web framework for building APIs."},
-    {"id": 3, "text": "RAG systems retrieve relevant information from a knowledge base."}
-]
+def retrieve(query):
+    words=set(query.lower().split())
+    scored=[(len(words & set(content.lower().split())),doc,content) for doc,content in DOCS.items()]
+    return [(doc,content) for score,doc,content in sorted(scored,reverse=True)[:2] if score]
 
 @app.get("/query")
-async def query_vector_store(query: str):
-    # Simple similarity search - in real RAG, use embeddings
-    results = []
-    for item in mock_store:
-        if query.lower() in item["text"].lower():
-            results.append(item)
-    return JSONResponse(content={"results": results})
+def query(q:str):
+    found=retrieve(q)
+    # Mock extractive generator: no unsupported answer when no evidence.
+    return {"answer":" ".join(text for _,text in found) if found else "No evidence found","sources":[doc for doc,_ in found]}
 
-@app.get("/")
-async def home():
-    return {"message": "RAG system running. Use /query to search."}
+if __name__=="__main__":
+    with TestClient(app) as client:
+        r=client.get("/query",params={"q":"FastAPI"}).json()
+        assert r["sources"]==["d1"] and "FastAPI" in r["answer"]
+        assert client.get("/query",params={"q":"unknown"}).json()["sources"]==[]
+    print("PASS: retrieval, grounded mock answer, no-evidence case")

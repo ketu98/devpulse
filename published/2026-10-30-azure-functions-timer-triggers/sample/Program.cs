@@ -1,30 +1,12 @@
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.Functions.Worker;
-using Microsoft.Azure.Functions.Worker.Http;
-using Microsoft.Azure.Functions.Worker.Http.Tasks;
-using System;
-using System.Threading.Tasks;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 
-record struct WorkloadData(string Message, DateTime Timestamp);
+new HostBuilder().ConfigureFunctionsWorkerDefaults().Build().Run();
 
-public class TimerTriggerFunction
+public class TimerJob(ILogger<TimerJob> logger)
 {
-    [Function("TimerTrigger")]
-    public async Task<IActionResult> Run(
-        [TimerTrigger("0 0 12 * * *")] TimerInfo timerInfo,
-        HttpRequestData req,
-        FunctionContext context)
-    {
-        var data = new WorkloadData(
-            $"Workload executed at {DateTime.Now:yyyy-MM-dd HH:mm:ss}",
-            DateTime.Now);
-
-        // Log the execution with precision
-        context.Log($"Timer triggered: {timerInfo.Schedule}");
-        
-        // Simulate a workload (e.g., processing, data aggregation)
-        await Task.Delay(100); // Simulate work
-        
-        return new OkObjectResult(data);
-    }
+    [Function("TimerJob")]
+    public void Run([TimerTrigger("0 */10 * * * *")] TimerInfo timer)
+        => logger.LogInformation("Timer tick {UtcNow}; past due {PastDue}", DateTimeOffset.UtcNow, timer.IsPastDue);
 }

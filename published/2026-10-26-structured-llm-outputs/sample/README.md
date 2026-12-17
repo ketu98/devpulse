@@ -1,20 +1,13 @@
-## What this demonstrates
+# Structured LLM Outputs for Consistent and Reliable AI Responses
 
-This POC shows how structuring LLM outputs improves consistency, reliability, and usability by enforcing a predictable format.
+Structured output requires more than wrapping free text in JSON. This POC validates a small strict schema against raw mock model responses, rejects invalid or extra fields, and does not fabricate confidence. Use provider-supported schema constraints where available, then validate independently. Schema validity does not establish factual accuracy or source validity.
 
-## How it works
+## Run
 
-The code uses a Python function that takes a prompt and returns a JSON-structured response with fields like `answer`, `confidence`, and `sources`. It leverages OpenAI's API to generate responses, then parses them into a standardized schema using JSON schema validation.
+From this directory, with Python 3.12:
 
-## How to run
+```bash
+python main.py
+```
 
-1. Install dependencies: `pip install openai python-jsonschema-validator`
-2. Set your OpenAI API key in `your_api_key = "your_key_here"`
-3. Run the script: `python structured_llm.py`
-
-## Things to try
-
-- Test with different prompts to see how confidence scores vary.
-- Add validation rules to reject invalid outputs.
-- Extend the schema to include reasoning steps or citations.
-- Compare structured vs. unstructured responses for accuracy and consistency.
+The assertions are executable checks, not performance benchmarks. The sample raises an error if an expected result is not met.

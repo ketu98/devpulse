@@ -1,23 +1,13 @@
-## What this demonstrates
+# Embeddings Explained for Backend Engineers
 
-This POC shows how text embeddings work in Python, using a simple model to convert text into numerical vectors. Backend engineers can see how natural language becomes vectors for similarity searches, enabling features like search, recommendations, or content grouping.
+Embeddings are numeric representations and cosine similarity compares vector directions. This offline example uses sparse bag-of-words vectors as a transparent mathematical illustration, not semantic neural embeddings. Real embedding models map texts into a shared learned vector space; use the same model and preprocessing for documents and queries, and evaluate retrieval quality.
 
-## How it works
+## Run
 
-It uses `sentence-transformers` to generate embeddings for sentences. Each sentence is transformed into a fixed-size vector. The cosine similarity between vectors measures how similar two sentences are. The model is lightweight and runs entirely in memory.
-
-## How to run
+From this directory, with Python 3.12:
 
 ```bash
-pip install sentence-transformers
-python embedding_demo.py
+python main.py
 ```
 
-The script runs a simple test with two sentences and computes their similarity score.
-
-## Things to try
-
-- Change the input sentences to explore different topics.
-- Try adding more sentences and compare their embeddings.
-- Modify the model (e.g., use `all-MiniLM-L6-v2`) to see performance differences.
-- Add a search feature to find similar sentences from a list.
+The assertions are executable checks, not performance benchmarks. The sample raises an error if an expected result is not met.

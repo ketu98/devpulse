@@ -1,22 +1,15 @@
-## What this demonstrates
+# Azure Functions Timer Triggers: Scheduling Workloads with Precision
 
-This POC shows how to use Azure Functions with Timer Triggers to schedule precise, recurring workloads in C#. It demonstrates scheduling background tasks—like data backups or report generation—using a simple, lightweight serverless approach.
+A timer-triggered isolated Azure Function receives TimerInfo, not an HTTP request, and logs an invocation every ten minutes using a six-field NCRONTAB expression. Default schedule time zone is UTC. Runtime scheduling, restart behavior and past-due execution depend on host/storage configuration; do not assume exact timing or exactly-once effects. Make workloads idempotent. This project targets .NET 8 for the v4 isolated worker runtime. For local execution install Azure Functions Core Tools v4 and Azurite, start Azurite, and copy the example settings to local.settings.json.
 
-## How it works
+## Run
 
-The function runs on a schedule defined by a cron expression (e.g., every 5 minutes). It executes a C# method that logs a message to the console and writes a timestamped log entry. The function uses Azure Functions' built-in timer trigger to execute at specified intervals without requiring a persistent service.
+From this folder with the required SDK and dependencies:
 
-## How to run
+```bash
+dotnet build Sample.csproj
+# After starting Azurite and copying local.settings.example.json to local.settings.json:
+func start
+```
 
-1. Clone or create a new Azure Functions project in C#.
-2. Add a `TimerTrigger` attribute to a function.
-3. Implement a method that logs a message using `ILogger`.
-4. Deploy the function to Azure using the Azure CLI or Azure Portal.
-5. Set the timer schedule (e.g., `0 */5 * * * *` for every 5 minutes).
-
-## Things to try
-
-- Change the schedule to run hourly or daily.
-- Add a real task (e.g., process files, send email).
-- Test with different time zones.
-- Add error handling and retry logic.
+This cloud integration requires actual configured infrastructure. Building it is not evidence that the cloud behavior has been tested.

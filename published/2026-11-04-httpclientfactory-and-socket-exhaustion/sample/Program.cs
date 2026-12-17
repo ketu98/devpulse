@@ -1,39 +1,27 @@
-using System;
-using System.Net.Http;
-using System.Threading.Tasks;
+using System.Net;
+using Microsoft.Extensions.DependencyInjection;
 
-class Program
+var services = new ServiceCollection();
+var handlers = 0;
+services.AddHttpClient("demo").ConfigurePrimaryHttpMessageHandler(() =>
 {
-    static async Task Main()
-    {
-        // Create HttpClientFactory instance with default settings
-        var httpClient = new HttpClient();
-        
-        // Simulate multiple concurrent requests to a dummy endpoint
-        // This demonstrates how many sockets are opened and if they exhaust
-        var tasks = new List<Task>();
-        
-        for (int i = 0; i < 100; i++)
-        {
-            var task = Task.Run(async () =>
-            {
-                try
-                {
-                    using (var client = new HttpClient())
-                    {
-                        var response = await client.GetAsync("https://httpbin.org/get");
-                        Console.WriteLine($"Request {i} completed: {response.StatusCode}");
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine($"Request {i} failed: {ex.Message}");
-                }
-            });
-            tasks.Add(task);
-        }
-        
-        // Wait for all tasks to complete
-        await Task.WhenAll(tasks);
-    }
+    Interlocked.Increment(ref handlers);
+    return new MockHandler();
+});
+using var provider = services.BuildServiceProvider();
+var factory = provider.GetRequiredService<IHttpClientFactory>();
+using (var a = factory.CreateClient("demo"))
+using (var b = factory.CreateClient("demo"))
+{
+    using var one = await a.GetAsync("https://example.invalid/");
+    using var two = await b.GetAsync("https://example.invalid/");
+    if (!one.IsSuccessStatusCode || !two.IsSuccessStatusCode || handlers != 1)
+        throw new Exception("Handler reuse failed");
+}
+Console.WriteLine("PASS: two clients reused a pooled primary handler.");
+
+sealed class MockHandler : HttpMessageHandler
+{
+    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken token)
+        => Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK));
 }

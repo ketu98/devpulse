@@ -1,17 +1,17 @@
-Retry and dead-letter strategies aren’t just theory—they’re critical for building resilient Azure workflows. When messages fail, your system shouldn’t just crash; it should learn, retry, and fall back gracefully.
+Retry and Dead Letter Strategies in Azure
 
-Here’s what I’ve seen work in real code:
+Azure Service Bus retry/redelivery and dead-lettering are different from copying errors to blob storage. This cloud sample abandons a test message to permit redelivery, verifies delivery count increases, then dead-letters it with an explicit permanent failure reason and reads/completes it in the DLQ. Run only in an isolated dedicated empty non-session queue and empty DLQ with MaxDeliveryCount at least 3. Use scoped send/listen credentials in environment variables. For production, distinguish transient errors, bounded retries, broker dead-letter rules and idempotency; don't treat an ambiguous operation failure as safe to retry.
 
-- Use exponential backoff with jitter to avoid thundering herd in retries  
-- Set clear dead-letter queue thresholds (e.g., 3+ failed attempts) to avoid message bloat  
-- Monitor DLQs with Azure Monitor to catch recurring failure patterns  
-- Keep retry logic lightweight—don’t let it become a performance bottleneck  
+💻 Small POC
 
-A small POC showing these patterns in Azure Service Bus is available in GitHub.  
+See the complete implementation and run instructions below.
 
-This isn’t about perfect reliability—it’s about building systems that recover, adapt, and keep moving.  
+✅ Key takeaway
 
-#Azure #AzureServiceBus #CloudArchitecture #RetryStrategies #DeadLetterQueues
+Validate behavior using reproducible examples. Do not interpret illustrative output or mock results as production measurements.
 
-💻 Full POC & code:
-https://github.com/ketu98/devpulse
+🔗 Full POC
+
+https://github.com/ketu98/devpulse/tree/main/published/2026-09-05-retry-and-dead-letter-strategies/sample
+
+🏷️ #SoftwareEngineering #BackendEngineering #DotNet

@@ -1,20 +1,13 @@
-## What this demonstrates
+# Azure Service Bus Basics Overview
 
-This POC demonstrates the basics of Azure Service Bus messaging using C#. It shows how to send and receive messages via a topic and subscription, illustrating core concepts like message routing, publishing, and consumption.
+Azure Service Bus queues support asynchronous messaging and PeekLock settlement. The modern Azure.Messaging.ServiceBus SDK sample sends a uniquely identified test message, receives it and completes it. Use a dedicated empty non-session test queue and a least-privilege authorization policy with send/listen rights. Supply credentials only through environment variables; production apps should prefer managed identity where supported. This is a real cloud integration that requires setup, not a simulated broker. At-least-once delivery requires idempotent consumers.
 
-## How it works
+## Run
 
-The application creates a Service Bus topic and subscription. A sender publishes messages to the topic, and a receiver listens to the subscription to process incoming messages. Messages are sent asynchronously, and the receiver handles them in a loop, printing each message to the console.
+From this folder with the required SDK and dependencies:
 
-## How to run
+```bash
+dotnet run --project Sample.csproj
+```
 
-1. Install the Azure Service Bus SDK via NuGet: `Install-Package Microsoft.Azure.ServiceBus`
-2. Replace the connection string in the code with a valid Service Bus connection string from your Azure account.
-3. Build and run the project. The sender will publish messages, and the receiver will display them in real time.
-
-## Things to try
-
-- Add message properties like priority or custom headers.
-- Test message persistence by enabling message storage.
-- Modify the receiver to process messages in batches or with error handling.
-- Add a timeout to the receive operation to simulate real-world delays.
+This cloud integration requires actual configured infrastructure. Building it is not evidence that the cloud behavior has been tested.

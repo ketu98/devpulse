@@ -1,20 +1,13 @@
-## What this demonstrates
+# Designing Efficient Multi-Agent Workflows for AI Systems
 
-This POC shows how to design efficient multi-agent workflows using Python, where agents collaborate to solve a task in sequence—e.g., data retrieval, analysis, and summarization—without redundant work or communication overhead.
+Multi-agent orchestration should model dependency edges and validate inter-stage data. This mock workflow uses asyncio for independent tasks, preserves duplicate task positions, and validates intermediate records. It does not call LLMs or start separate processes. Real systems additionally require bounded parallelism, deadlines, checkpoints and failure policies.
 
-## How it works
+## Run
 
-Agents are defined as functions with distinct roles (e.g., retriever, analyzer, summarizer). A workflow orchestrates them in a pipeline: each agent processes output from the previous one, with clear input/output contracts. The system uses a simple loop to ensure sequential execution and avoids parallelism for clarity.
+From this directory, with Python 3.12:
 
-## How to run
+```bash
+python main.py
+```
 
-Install dependencies: `pip install langchain python-dotenv`. Run the script: `python workflow.py`. It will execute the workflow and print the final summary.
-
-## Things to try
-
-- Add a validation agent to check output quality before summarization.  
-- Introduce a decision agent to route tasks based on input type.  
-- Modify the workflow to allow agent selection dynamically.  
-- Test with different data sources or prompts to evaluate performance.  
-
-This design emphasizes modularity, clarity, and scalability—key for real-world AI systems.
+The assertions are executable checks, not performance benchmarks. The sample raises an error if an expected result is not met.

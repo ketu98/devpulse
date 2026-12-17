@@ -1,47 +1,18 @@
-⚙️ I spent some time experimenting with .NET’s Minimal APIs vs traditional Controllers to see what actually works best for small, focused services.  
+Minimal APIs versus controllers
 
-I built a small POC that served simple endpoints — one with Minimal APIs, one with Controllers — both handling the same request flow.  
+Both styles can coexist in ASP.NET Core. Minimal APIs map handlers directly. Controllers group actions using classes and routing attributes, integrating naturally with MVC conventions and filters. Register controllers with AddControllers and map them with MapControllers; mapping alone does not register the needed services. The [sample](sample/) hosts both styles in one app. Pick a style based on maintainability and required conventions, not an assumption that one is always faster.
 
-• Minimal APIs are clean and fast to set up — perfect for lightweight, single-purpose services.  
-• Controllers offer more structure and familiar patterns — great if you're already deep in MVC ecosystems.  
-• Both are valid, but Minimal APIs reduce boilerplate and surface area — which I found surprisingly effective for early-stage prototypes.  
-
-One thing that stood out: when you strip away layers, the code becomes more readable and easier to test. 🚀
 
 💻 Small POC
 
-{
-    public class Program
-    {
-        public static void Main(string[] args)
-        {
-            var builder = WebApplication.CreateBuilder(args);
-
-            // Minimal API: Direct route with no controller
-            builder.Services.AddEndpointsApiExplorer();
-            builder.Services.AddSwaggerGen();
-
-            var app = builder.Build();
+See the complete sample and executable checks in the repository.
 
 ✅ Key takeaway
 
-For me, the useful part of a small POC is seeing where the concept actually holds up once it reaches code.
+Validate the intended behavior and failure cases; don't extrapolate from a small example to production performance.
 
-📚 References
-
-• APIs overview
-  https://learn.microsoft.com/en-us/aspnet/core/fundamentals/apis
-
-• Generate OpenAPI documents
-  https://learn.microsoft.com/en-us/aspnet/core/fundamentals/openapi/aspnetcore-openapi
-
-🎥 Reference video
-
-YouTube results for Minimal APIs vs Controllers
-https://www.youtube.com/results?search_query=Minimal+APIs+vs+Controllers+tutorial
-
-🔗 Full runnable POC
+🔗 Full POC
 
 https://github.com/ketu98/devpulse/tree/main/published/2026-11-07-minimal-apis-vs-controllers/sample
 
-🏷️ #DotNet #APIDesign #CSharp #BackendEngineering #SoftwareEngineering
+🏷️ #SoftwareEngineering #BackendEngineering #DotNet

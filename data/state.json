@@ -1,9 +1,8 @@
 {
-  "week": "2026-W51",
-  "target_runs": 3,
+  "week": "2026-W52",
+  "target_runs": 4,
   "published_this_week": [
-    "Tuesday:afternoon",
-    "Wednesday:morning"
+    "Monday:afternoon"
   ],
   "used_topics": [
     "Transactions in EF Core",
@@ -44,20 +43,25 @@
     "LLM Evaluation Strategies",
     "SQL Server Indexing Basics",
     "Execution Plans",
-    "Optimistic Concurrency"
+    "Optimistic Concurrency",
+    "Hybrid Search for RAG"
   ],
   "schedule": [
     {
-      "day": "Tuesday",
+      "day": "Monday",
       "slot": "afternoon"
     },
     {
       "day": "Wednesday",
-      "slot": "morning"
+      "slot": "afternoon"
     },
     {
-      "day": "Friday",
-      "slot": "morning"
+      "day": "Thursday",
+      "slot": "afternoon"
+    },
+    {
+      "day": "Sunday",
+      "slot": "afternoon"
     }
   ]
 }

@@ -1,0 +1,31 @@
+{
+  "references": [
+    {
+      "type": "article",
+      "source": "Microsoft Learn",
+      "title": "Agent Framework documentation",
+      "url": "https://learn.microsoft.com/en-us/agent-framework/",
+      "description": "...gent Framework Build Agent Framework apps with a coding agent GitHub Repository Check out Python samples for Agent Framework Check out C# samples for Agent Framework Get Started Steps 1-2: Your First Agent and Tools Step 3: Multi-Turn Co"
+    },
+    {
+      "type": "article",
+      "source": "Microsoft Learn",
+      "title": "Azure Arc",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-arc/",
+      "description": "Azure Arc documentation Simplify complex and distributed environments across on-premises, edge, and multicloud. Azure Arc landing zone accelerator for hybrid and multicloud Establish patterns for building hybrid architectures. Az... Agentic"
+    },
+    {
+      "type": "paper",
+      "source": "arXiv",
+      "title": "Comparative Analysis of Retrieval Systems in the Real World",
+      "url": "http://arxiv.org/abs/2405.02048v1",
+      "description": "This research paper presents a comprehensive analysis of integrating advanced language models with search and retrieval systems in the fields of information retrieval and natural language processing. The objective is to evaluate and compare"
+    }
+  ],
+  "video": {
+    "type": "video-search",
+    "source": "YouTube",
+    "title": "YouTube results for Hybrid Search for RAG",
+    "url": "https://www.youtube.com/results?search_query=Hybrid+Search+for+RAG+tutorial"
+  }
+}

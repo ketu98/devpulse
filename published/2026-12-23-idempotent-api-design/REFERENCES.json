@@ -1,0 +1,24 @@
+{
+  "references": [
+    {
+      "type": "article",
+      "source": "Microsoft Learn",
+      "title": "Official Microsoft Power Platform documentation - Power Platform",
+      "url": "https://learn.microsoft.com/en-us/power-platform/",
+      "description": "Microsoft Power Platform documentation Explore documentation, training, and videos for Microsoft Power Platform. Learn how to build and manage agents, apps, automations, analytics, and websites, and how to govern and extend your solutions. "
+    },
+    {
+      "type": "article",
+      "source": "Microsoft Learn",
+      "title": "Web API Design Best Practices - Azure Architecture Center",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design",
+      "description": "Best practices for RESTful web API design Summarize this article for me In this article A RESTful web API implementation is a web API that employs Representationa... Important PUT requests must be idempotent, which means that submitting the"
+    }
+  ],
+  "video": {
+    "type": "video-search",
+    "source": "YouTube",
+    "title": "YouTube results for Idempotent API Design",
+    "url": "https://www.youtube.com/results?search_query=Idempotent+API+Design+tutorial"
+  }
+}

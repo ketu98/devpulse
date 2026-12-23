@@ -1,5 +1,6 @@
 # DevPulse Content Index
 
+- [Designing Idempotent APIs for Reliable System Behavior](published/2026-12-23-idempotent-api-design/ARTICLE.md)
 - [Optimizing Retrieval-Augmented Generation with Hybrid Search Strategies](published/2026-12-21-hybrid-search-for-rag/ARTICLE.md)
 - [Optimistic concurrency in Entity Framework Core](published/2026-12-16-optimistic-concurrency-in-efcore/ARTICLE.md)
 - [Comparing SQL Server execution plans](published/2026-12-15-execution-plans-best-practices/ARTICLE.md)

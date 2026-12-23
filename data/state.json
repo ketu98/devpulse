@@ -2,7 +2,8 @@
   "week": "2026-W52",
   "target_runs": 4,
   "published_this_week": [
-    "Monday:afternoon"
+    "Monday:afternoon",
+    "Wednesday:afternoon"
   ],
   "used_topics": [
     "Transactions in EF Core",
@@ -44,7 +45,8 @@
     "SQL Server Indexing Basics",
     "Execution Plans",
     "Optimistic Concurrency",
-    "Hybrid Search for RAG"
+    "Hybrid Search for RAG",
+    "Idempotent API Design"
   ],
   "schedule": [
     {

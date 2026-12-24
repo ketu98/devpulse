@@ -1,0 +1,31 @@
+{
+  "references": [
+    {
+      "type": "article",
+      "source": "Microsoft Learn",
+      "title": "Microsoft Foundry documentation",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/",
+      "description": "Documentation index: https://learn.microsoft.com/llms.txt Microsoft Foundry documentation The AI app and agent factory - build, optimize, and govern AI apps and agents at scale. Foundry Local Run LLMs on your device for free Integrate your "
+    },
+    {
+      "type": "article",
+      "source": "Microsoft Learn",
+      "title": "AI for educators - Training",
+      "url": "https://learn.microsoft.com/en-us/training/paths/ai-education/",
+      "description": "AI for educators At a glance Level Beginner Skill Product Office 365 Microsoft Edge Word Microsoft Copilot Minecraft Microsoft Teams Microsoft MakeCode PowerPoint Role K-12 Educator Higher Education Educator Explore the potential of artific"
+    },
+    {
+      "type": "paper",
+      "source": "arXiv",
+      "title": "Enhancing Tool Calling in LLMs with the International Tool Calling Dataset",
+      "url": "http://arxiv.org/abs/2603.05515v1",
+      "description": "Tool calling allows large language models (LLMs) to interact with external systems like APIs, enabling applications in customer support, data analysis, and dynamic content generation. While recent benchmarks have advanced tool-use research,"
+    }
+  ],
+  "video": {
+    "type": "video-search",
+    "source": "YouTube",
+    "title": "YouTube results for Tool Calling with LLMs",
+    "url": "https://www.youtube.com/results?search_query=Tool+Calling+with+LLMs+tutorial"
+  }
+}

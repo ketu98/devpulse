@@ -1,0 +1,24 @@
+{
+  "references": [
+    {
+      "type": "article",
+      "source": "Microsoft Learn",
+      "title": "ASP.NET documentation",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/",
+      "description": "Documentation index: https://learn.microsoft.com/llms.txt ASP.NET documentation Learn to use ASP.NET Core to create web apps and services that are fast, secure, cross-platform, and cloud-based. Browse tutorials, sample code, fundamentals, A"
+    },
+    {
+      "type": "article",
+      "source": "Microsoft Learn",
+      "title": "Official Microsoft Power Apps documentation - Power Apps",
+      "url": "https://learn.microsoft.com/en-us/power-apps/",
+      "description": "Microsoft Power Apps documentation Discover how to make the most of Power Apps with online training courses, docs, and videos covering product capabilities and how-to articles. Learn how to quickly build low-code apps that modernize process"
+    }
+  ],
+  "video": {
+    "type": "video-search",
+    "source": "YouTube",
+    "title": "YouTube results for Event Driven Architecture",
+    "url": "https://www.youtube.com/results?search_query=Event+Driven+Architecture+tutorial"
+  }
+}

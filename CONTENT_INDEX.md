@@ -1,5 +1,6 @@
 # DevPulse Content Index
 
+- [Event Driven Architecture: Building Scalable and Decoupled Systems](published/2026-12-27-event-driven-architecture-system-design/ARTICLE.md)
 - [Mastering Tool Calling with Large Language Models](published/2026-12-24-tool-calling-with-llms/ARTICLE.md)
 - [Designing Idempotent APIs for Reliable System Behavior](published/2026-12-23-idempotent-api-design/ARTICLE.md)
 - [Optimizing Retrieval-Augmented Generation with Hybrid Search Strategies](published/2026-12-21-hybrid-search-for-rag/ARTICLE.md)

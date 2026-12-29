@@ -1,0 +1,24 @@
+{
+  "references": [
+    {
+      "type": "article",
+      "source": "Microsoft Learn",
+      "title": "Dataverse capacity-based storage details - Power Platform",
+      "url": "https://learn.microsoft.com/en-us/power-platform/admin/capacity-storage",
+      "description": "Dataverse search consumption and reporting In addition to database and file storage, Dataverse search includes the indexes that power different experiences. Dataverse search can also be monitored at the Dataverse Environment report in the P"
+    },
+    {
+      "type": "article",
+      "source": "Microsoft Learn",
+      "title": "Design and develop database solutions - Training",
+      "url": "https://learn.microsoft.com/en-us/training/paths/design-develop-database-solutions/",
+      "description": "Design and develop database solutions At a glance Level Intermediate Skill Product SQL Server Azure SQL Database Azure SQL Managed Instance Microsoft Fabric Role Developer Data Engineer Database Administrator Solution Architect Subject Data"
+    }
+  ],
+  "video": {
+    "type": "video-search",
+    "source": "YouTube",
+    "title": "YouTube results for Covering Indexes",
+    "url": "https://www.youtube.com/results?search_query=Covering+Indexes+tutorial"
+  }
+}

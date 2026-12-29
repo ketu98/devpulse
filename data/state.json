@@ -1,7 +1,9 @@
 {
   "week": "2026-W53",
   "target_runs": 4,
-  "published_this_week": [],
+  "published_this_week": [
+    "Tuesday:morning"
+  ],
   "used_topics": [
     "Transactions in EF Core",
     "Retry and Dead-letter Strategies",
@@ -45,7 +47,8 @@
     "Hybrid Search for RAG",
     "Idempotent API Design",
     "Tool Calling with LLMs",
-    "Event Driven Architecture"
+    "Event Driven Architecture",
+    "Covering Indexes"
   ],
   "schedule": [
     {

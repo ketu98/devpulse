@@ -1,0 +1,24 @@
+{
+  "references": [
+    {
+      "type": "article",
+      "source": "Microsoft Learn",
+      "title": "Develop Azure Functions Locally by using Core Tools",
+      "url": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-run-local",
+      "description": "Documentation index: https://learn.microsoft.com/llms.txt Develop Azure Functions locally by using Core Tools Summarize this article for me In this article There are two command-line tools that ship as func.exe for Azure Functions: Azure Fu"
+    },
+    {
+      "type": "article",
+      "source": "Microsoft Learn",
+      "title": "Efficient Querying - EF Core",
+      "url": "https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying",
+      "description": "Efficient Querying Summarize this article for me In this article Querying efficiently is a vast subject, that covers subjects as wide-ranging as indexes, related e... As a result, after the initial query loading all the blogs, we then have "
+    }
+  ],
+  "video": {
+    "type": "video-search",
+    "source": "YouTube",
+    "title": "YouTube results for EF Core N+1 Query Problem",
+    "url": "https://www.youtube.com/results?search_query=EF+Core+N%2B1+Query+Problem+tutorial"
+  }
+}

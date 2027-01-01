@@ -1,5 +1,6 @@
 # DevPulse Content Index
 
+- [Avoiding EF Core N+1 Query Problems with Proper Loading Strategies](published/2027-01-01-ef-core-nplus1-query-problem/ARTICLE.md)
 - [Mastering Covering Indexes for Optimal SQL Query Performance](published/2026-12-29-covering-indexes-best-practices/ARTICLE.md)
 - [Event Driven Architecture: Building Scalable and Decoupled Systems](published/2026-12-27-event-driven-architecture-system-design/ARTICLE.md)
 - [Mastering Tool Calling with Large Language Models](published/2026-12-24-tool-calling-with-llms/ARTICLE.md)

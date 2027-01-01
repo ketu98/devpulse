@@ -2,7 +2,8 @@
   "week": "2026-W53",
   "target_runs": 4,
   "published_this_week": [
-    "Tuesday:morning"
+    "Tuesday:morning",
+    "Friday:evening"
   ],
   "used_topics": [
     "Transactions in EF Core",
@@ -48,7 +49,8 @@
     "Idempotent API Design",
     "Tool Calling with LLMs",
     "Event Driven Architecture",
-    "Covering Indexes"
+    "Covering Indexes",
+    "EF Core N+1 Query Problem"
   ],
   "schedule": [
     {
